@@ -89,23 +89,4 @@
   Класс PAGE предназначен для исполнения SQL запросов внутри java кода. SQL запрос описывается как внешний ресурс внутри некоторого ХML. 
   
   Ниже в качестве примера представлен фрагмент описания
-   
- <createtask>
-        <parameter type="string" name="process"/>
-        <parameter type="string" name="token"/>
-        <parameter type="string" name="name"/>
-        <parameter type="string" name="formkey"/>
-        <parameter type="string" name="id" value="PAGE.guid()"/>
-        <sql>
-            insert into bpmn2.v_task(process,token,name,formkey,id)
-            values  (?,?,?,?,?)  
-            returning  id as id
-        </sql>
-            
-  </createtask>
-ооо
-    
-
-
-
-# 
+    код <jjj>
