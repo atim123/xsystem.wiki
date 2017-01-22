@@ -105,8 +105,59 @@
             
     </createtask>
   ```
- >Тег createtask - по сути является именем запроса
+ *Тег createtask - по сути является именем запроса
 
- >Тег parameter - определяет параметры запроса
+ *Тег parameter - определяет параметры запроса
 
- >Тег sql - непосредственно SQL запрос 
+ *Тег sql - непосредственно SQL запрос 
+
+  Ниже в качестве примера представлен фрагмент использования
+```
+   ....
+   import org.xsystem.sql2.page.PAGE
+   ....
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret = (Map)PAGE.dml(con, xml,"createtask", PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+   ....
+  ```
+ Ниже приведена сигнатура метода dml класса PAGE
+ ```
+   public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params) 
+ ```
+   *Параметр connection - соеденение с базой данных
+
+   *Параметр xml - хml документ в котором содержится описание запроса. В данном случае createtask
+
+   *Параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе. В данном случае  - createtask
+
+   *Параметр params - параметры запроса
+
+ **Методы класса PAGE**
+```
+public class PAGE {
+  public static Map<String, Object> params(Object... args)
+ 
+  public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params)
+    
+  public static Map<String, Object> row(Connection connection, Document xml, String path, Map<String, Object> params)
+  
+  public static Object rowValue(Connection connection, Document xml, String path, Map<String, Object> params, String rowName)  
+
+  public static Stream<Map<String, Object>> stream(Connection connection, Document xml, String path,Long skip, Integer total, Map<String, Object> params)
+
+  public static Stream<Map<String, Object>> stream(Connection connection, Document xml, String path, Map<String, Object> params) 
+     
+  public static List<Map<String, Object>> list(Connection connection, Document xml, String path,Long skip, Integer total, Map<String, Object> params) 
+
+  public static List<Map<String, Object>> list(Connection connection, Document xml, String path, Map<String, Object> params) 
+    
+     }
+
+```
