@@ -1,7 +1,8 @@
-Описание проекта SQL2.2- Работа с реляционной базой данных.
+    Описание проекта  
 
-Зависимости проекта.
-       <dependency>
+    Зависимости проекта   
+      
+    <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>servlet-api</artifactId>
             <version>3.0-alpha-1</version>
@@ -83,3 +84,11 @@
    С помощью этого класса можно исполнять нативные SQL запросы.
 *  2 часть servlet - PageServlet2.
      Этот servlet реализован в пакете org.xsystem.sql2.http. С его помощью реализуются rest методы для работы с базой данных 
+
+  Описание класса PAGE.
+  Класс PAGE предназначен для исполнения SQL запросов внутри java кода.
+  
+    
+
+
+
