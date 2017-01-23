@@ -161,3 +161,83 @@ public class PAGE {
      }
 
 ```
+Сигнатуры всех методов имеют почти одинаковую структуру Все методы класса статические.  
+Первый параметр 'connection' - соединение  с базой данных.  
+Второй параметр 'xml' - ХML документ.  
+Третий параметр 'path' - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+В каждом методе присутствует 'params'  - набор параметров sql запроса  
+
+Описание методов класса  
+
+* Метод params 
+  Имеет следующую сигнатуру  
+
+  ```
+   public static Map<String, Object> params(Object... args)
+  ```
+  Данный метод вспомогательный он позволяет сформировать Маp параметров для sql запроса  
+  
+  Пример
+  ```
+     String processId ="someID";
+     String tokenId= "someTokenId";
+     String name="BLABLA";     
+     String formKey="/some/url/form"
+
+     Map<String,Object> params =  PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+  ```
+
+  В результате исполнения params будет содержать следующую структуру данных. 
+  ```
+    {"process":"someID",
+     "token":"someTokenId",
+     "name":"BLABLA",
+     "formkey":"/some/url/form"
+    } 
+  ```
+ 
+* Метод dml   
+  Этот метод используется для таких запросов как insert update delete.  
+  Имеет следующую сигнатуру  
+
+  ```
+   public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params)
+  ```
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+
+  Возвращаемое значение имеет тип Object. Оно зависит от того что возвращает sql запрос. 
+   
+  Ниже приведен пример использования:
+  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <updateorder>
+            <parameter type="string" name="status"/>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                update someosticorders set
+                status=?
+                where orderer=?
+            </sql>    
+        </updateorder>
+</root>
+  ```
+
+
+ 
+
+
+
+  
+   
+
+
