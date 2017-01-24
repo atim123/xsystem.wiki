@@ -384,6 +384,22 @@ public static Object rowValue(
     Замечание параметр path - выражение ХPATH.  
     А раз это выражение XPATH то запросы внутри xml документа можно группировать по группам. 
     Например группа запросов имеющая отношение к заказу сгруппирована внутри тега order.  
+
+* Метод stream   
+  Этот метод используется для выборки множества записей из базы данных.  
+  Имеет следующую сигнатуру
+
+ ```
+public static Stream<Map<String, Object>> stream(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Long skip, 
+                      Integer total, 
+                      Map<String, Object> params
+                 )
+  ```
+
     
    
 
