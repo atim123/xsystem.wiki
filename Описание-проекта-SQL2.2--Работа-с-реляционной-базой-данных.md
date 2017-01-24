@@ -400,12 +400,337 @@ public static Stream<Map<String, Object>> stream(
                  )
   ```
 
-* Первый параметр connection - соединение с базой данных  
+  * Первый параметр connection - соединение с базой данных  
   * Второй параметр xml - ХML документ  
   * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
-  * Четвертый параметр skip - сколько следует пропустить записей
-  * Пятый параметр total - максимальное количество возвращаемых записей
+  * Четвертый параметр skip - сколько следует пропустить записей  
+    Если значение параметра null выборка начинается с 1 записи
+  * Пятый параметр total - максимальное количество возвращаемых записей  
+    Если значение параметра null выбираются все записи 
   * Шестой параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей
+
+ Остальные методы являются производными от описанного выше метода
+```
+public static Stream<Map<String, Object>> stream(
+              Connection connection, 
+              Document xml, 
+              String path, 
+              Map<String, Object> params
+             ) 
+     
+  public static List<Map<String, Object>> list(
+            Connection connection, 
+            Document xml, 
+            String path,
+            Long skip, 
+            Integer total, 
+            Map<String, Object> params
+          ) 
+
+  public static List<Map<String, Object>> list(
+          Connection connection, 
+          Document xml, 
+          String path, 
+          Map<String, Object> params
+       ) 
+
+```
+
+* Метод Stream
+  Этот метод используется для выборки значения некоторого поля из выбранной записи  из базы данных.  
+  Имеет следующую сигнатуру
+
+```
+public static Stream<Map<String, Object>> stream(
+              Connection connection, 
+              Document xml, 
+              String path, 
+              Map<String, Object> params
+             ) 
+```
+  * Первый параметр connection - соединение с базой данных 
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+  
+  Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей 
+
+* Метод List   
+  Этот метод используется для выборки множества записей из базы данных.  
+  Имеет следующую сигнатуру
+
+ ```
+public static List<Map<String, Object>> stream(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Long skip, 
+                      Integer total, 
+                      Map<String, Object> params
+                 )
+  ```
+
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр skip - сколько следует пропустить записей  
+    Если значение параметра null выборка начинается с 1 записи
+  * Пятый параметр total - максимальное количество возвращаемых записей  
+    Если значение параметра null выбираются все записи 
+  * Шестой параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
+
+* Метод List   
+  Этот метод используется для выборки множества записей из базы данных.  
+  Имеет следующую сигнатуру
+
+ ```
+public static List<Map<String, Object>> List(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Map<String, Object> params
+                 )
+  ```
+
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
+
+
+Ниже приведены пример использования этой группы методов:  
+ 
+  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <order>
+       <getall>
+             <sql>
+                select 
+                  status
+                  orderer
+                from someosticorders
+            </sql>    
+        </getall>
+     </order>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+     List<Map <String, Object>> ret=  PAGE.list(con, xml,"order/getall", PAGE.params());
+```
+
+  В данном случае sql запрос вернет следующую структуру данных
+
+```
+  [
+    {
+     "status":"someStatus",
+     "orderid":"4567"
+   },
+   { 
+      "status":"someStatus3",
+     "orderid":"4568"
+   }
+   .....
+  ]
+
+``` 
+**Интерфейс PageHelper**
+
+  Все методы класса PAGE, кроме метода params, в качестве первого параметра используют  соединение с базой данных  
+  и ХML документ в качестве второго. Очень часто группа запросов использует одно и тоже соединение с базой данных
+  и один и тот же хml ресурс, где описаны sql запросы. Интерфейс PageHelper позволяет сгруппировать эти запросы
+  внутри некоторого блока кода.  
+  
+  Ниже приведено описание этого интерфейса.
+
+```
+package org.xsystem.sql2.page;
+
+import java.sql.Connection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+import org.w3c.dom.Document;
+
+/**
+ *
+ * @author atimofeev
+ */
+public interface PageHelper {
+    public Connection getConnection();
+    public Document   getDocument();
+    
+    public default Object dml(String path, Map<String, Object> params) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Object ret= PAGE.dml(con, xml,path,params);
+        return ret;
+    }
+    
+    public default Map<String, Object> row(String path, Map<String, Object> params) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Map<String, Object> ret= PAGE.row(con, xml,path,params);
+        return ret;
+    }
+    
+   public default Object rowValue(String path, Map<String, Object> params,String rowName) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Object  ret= PAGE.rowValue(con, xml,path,params,rowName);
+        return ret;
+    }
+  
+   public default Stream<Map<String, Object>> stream(String path, Map<String, Object> params){
+       Connection con=getConnection();
+        Document   xml=getDocument();
+        Stream<Map<String, Object>> ret= PAGE.stream(con, xml,path,params);
+        return ret;
+   }
+           
+   public default List<Map<String, Object>> list(String path, Map<String, Object> params){
+       Connection con=getConnection();
+        Document   xml=getDocument();
+        List<Map<String, Object>> ret= PAGE.list(con, xml,path,params);
+        return ret;
+   }
+}
+
+
+```
+
+Пример использования этого интерфейса
+
+Фрагмент java кода
+```
+public class UserTaskExecution extends Execution implements PageHelper {
+  .....
+    public String createUserTask(Token token) {
+        String processId = token.getProcess();
+        String tokenId = token.getId();
+
+        Reference<FlowNode> ref = owner.getFlowNode(token);
+
+        UserTask node = (UserTask) ref.resolvedReference();
+
+        String name = node.getName();
+
+        String formKey = null;
+        Rendering rendering = node.getRendering();
+        if (rendering != null) {
+            formKey = rendering.getFormKey();
+        }
+        Map<String, String> ret = (Map) dml("createtask", PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+
+        String taskId = ret.get("id");
+
+        return taskId;
+    }
+  ...
+   //--------------------------------------------------------------------------
+    @Override
+    public Connection getConnection() {
+        return JDBCTransationManager2.getConnection();
+    }
+
+    @Override
+    public Document getDocument() {
+        ClassLoader classLoader = this.getClass().getClassLoader();
+        return XMLUtil.getDocumentFromResourcesE(MachineConfig.taskxml, classLoader);
+    }
+``` 
+
+Описание хml ресурса содержащего запросы используемые в этом классе
+
+```
+
+ <?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+    
+    <createtask>
+        <parameter type="string" name="process"/>
+        <parameter type="string" name="token"/>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="formkey"/>
+        <parameter type="string" name="id" value="PAGE.guid()"/>
+        <sql>
+            insert into bpmn2.v_task(process,token,name,formkey,id)
+            values  (?,?,?,?,?)  
+            returning  id as id
+        </sql>
+            
+    </createtask>
+
+    <gettaskbytoken>
+        <parameter type="string" name="token"/>
+        <sql>
+            select id,
+            process,
+            token,
+            name,
+            formkey
+            from bpmn2.v_task
+            where token=?
+        </sql>
+    </gettaskbytoken>        
+      
+    <complitetask>
+        <parameter type="string" name="id"/>
+        <sql>
+            update bpmn2.v_task set
+            token=null,
+            finished=now()
+            where id=?
+        </sql>     
+    </complitetask>            
+                                    
+    <creategroup>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="id"/>
+        <sql>
+            insert into bpmn2.v_task_group(name,id)
+            values  (?,?)  
+        </sql>
+    </creategroup>
+    <createuser>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="id"/>
+        <sql>
+            insert into bpmn2.v_task_user(name,id)
+            values  (?,?)  
+        </sql>
+    </createuser>
+    
+</root>
+
+
+```   
+   
+
+
+
+
+  
+
+
 
 
 
