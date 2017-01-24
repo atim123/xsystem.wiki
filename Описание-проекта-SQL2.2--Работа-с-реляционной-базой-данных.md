@@ -169,7 +169,7 @@ public class PAGE {
 
 Описание методов класса  
 
-* Метод params 
+*Метод params
   Имеет следующую сигнатуру  
 
   ```
@@ -215,11 +215,13 @@ public class PAGE {
 
  Возвращаемое значение имеет тип Object. Оно зависит от того что возвращает sql запрос.   
  Это может быть   
-     * List\<Map\<String,Object\>\> Список структур данных (список записей)
+     * Число  (количество удаленных или модифицированных или созданных записей)
      * Map\<String,Object\> Структра данных (запись)
-     *
+     * List\<Map\<String,Object\>\> Список структур данных (список записей)
    
-  Ниже приведен пример использования:
+  Ниже приведены примеры использования:  
+  * Пример 1  
+
   Имеется некоторый хml ресурс В нем определен следующий запрос.
   ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -235,6 +237,74 @@ public class PAGE {
         </updateorder>
 </root>
   ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     PAGE.dml(con, xml,"updateorder", PAGE.params("status","someStatus","orderer","4567"));
+```
+
+В данном случае sql запрос в принципе не возвращает ничего кроме количества измененных строк. И соответственно не используется. 
+
+  * Пример 2
+  
+    ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <updateorder>
+            <parameter type="string" name="status"/>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                update someosticorders set
+                status=?
+                where orderer=?
+                returning  orderer as orderid
+            </sql>    
+        </updateorder>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params("orderer","4567","status","someStatus"));
+```
+ В данном случае sql запрос вернет следующую структуру данных
+
+```
+   {
+     "orderid":"4567"
+   }
+
+``` 
+  Следует отметить PAGE.params("orderer","4567","status","someStatus") порядок параметров запроса произвольный   
+
+
+
+* Метод row   
+  Этот метод используется для выборки единственной строчки из базы данных.  
+  Имеет следующую сигнатуру
+```
+public static Map<String, Object> row(Connection connection, Document xml, String path, Map<String, Object> params)
+```
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип Map\<String, Object\> или null, если запись не найдена.
+
+
+
+
+
+  
+
+ 
 
 
  
