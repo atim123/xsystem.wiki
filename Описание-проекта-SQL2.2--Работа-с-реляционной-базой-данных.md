@@ -286,7 +286,7 @@ public class PAGE {
 
 
 * Метод row   
-  Этот метод используется для выборки единственной строчки из базы данных.  
+  Этот метод используется для выборки единственной записи из базы данных.  
   Имеет следующую сигнатуру
 ```
 public static Map<String, Object> row(Connection connection, Document xml, String path, Map<String, Object> params)
@@ -297,6 +297,97 @@ public static Map<String, Object> row(Connection connection, Document xml, Strin
   * Четвертый параметр params - параметры sql запроса
 
  Возвращаемое значение имеет тип Map\<String, Object\> или null, если запись не найдена.
+
+Ниже приведен пример использования:  
+
+  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <getorder>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                select 
+                     status,
+                     orderer
+                where orderer=? 
+            </sql>    
+        </getorder>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret=PAGE.row(con, xml,"updateorder", PAGE.params("orderer","4567"));
+```
+    В данном случае sql запрос вернет следующую структуру данных
+
+```
+   {
+     "status":"someStatus",
+     "orderid":"4567"
+   }
+
+``` 
+
+* Метод rowValue  
+  Этот метод используется для выборки значения некоторого поля из выбранной записи  из базы данных.  
+  Имеет следующую сигнатуру
+
+```
+public static Object rowValue(
+     Connection connection, 
+     Document xml, 
+     String path, 
+     Map<String, Object> params,
+     String rowName
+)
+```
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+  * Пятый параметр rowName - имя возвращаемого поля из выбранной записи.
+
+Возвращаемое значение имеет тип Object и представляет собой значение выбираемого поля
+
+Ниже приведен пример использования:
+
+ Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+     <order>
+       <getstatus>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                select 
+                     status
+                where orderer=? 
+            </sql>
+         </getstatus>
+       </order>    
+ </root>
+  ```
+ Фрагмент java кода иллюстрирующий вызов этого запроса c помощью описанного выше метода rowValue
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     String status=(String)PAGE.rowValue(con, xml,"updateorder", PAGE.params("order/getstatus","4567"),"status");
+```
+    В данном случае sql запрос вернет значение поля "status"  
+    
+    Замечание параметр path - выражение ХPATH.  
+    А раз это выражение XPATH то запросы внутри xml документа можно группировать по группам. 
+    Например группа запросов имеющая отношение к заказу сгруппирована внутри тега order.  
+    
+   
+
+
 
 
 
