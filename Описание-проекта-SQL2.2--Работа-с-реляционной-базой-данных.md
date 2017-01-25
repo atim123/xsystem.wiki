@@ -722,7 +722,88 @@ public class UserTaskExecution extends Execution implements PageHelper {
 </root>
 
 
-```   
+``` 
+
+**Описание структуры хml для SQL запросов* 
+
+Как было показано выше sql запросы оформляются в хml документах.  
+Нет ни каких особенных требований к структуре этих документов. Есть требования к фрагментам этих документов,  
+в которых непосредственно описываются sql запросы. Как было показано выше фрагмент хml документа в котором  
+описан запрос задается с помощью выражения XPATH.
+
+Пример
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <order>
+       <getall>
+             <sql>
+                select 
+                  status
+                  orderer
+                from someosticorders
+            </sql>    
+        </getall>
+     </order>
+</root>
+  ```
+ Фрагмент java кода
+```
+ PAGE.list(con, xml,"order/getall", PAGE.params());
+```
+ Выражение ХPATH в данном случае order/getall задает расположение описания sql запроса внутри ХML документа
+ 
+  Ниже приведен пример хml документа содержащий sql запросы. Это пример довольно сложный и приведен только для того
+  что бы продемонстрировать все элементы из которых строятся запросы
+
+```
+  <?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+    <definitions>
+        <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneral"
+        </define>
+        <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneralrelated"
+
+...............
+    </definitions>
+.....
+     <obs4>
+        <masterlist>
+            <parameter type="string" name='id' if="!PAGE.exist('patientid')" value="SQL.rowValue('select rfhir.curentuserid() as patientid','patientid')" />
+            <parameter type="string" name='id' if="PAGE.exist('patientid')" value="patientid" />
+            <!--skip>0</skip>
+            <total>4</total-->
+            <sql>
+                SELECT id,
+                status,
+                comments,
+                appliesdatetime
+                FROM @{obs4mastertable}
+                where patientid=?
+                order by appliesdatetime desc
+            </sql>
+        </masterlist>
+    ......
+   <obs4>
+.....
+</root>
+```
+
+
+  
+
+
+
+
+
+
+
+
+   
+  
    
 
 
