@@ -16,6 +16,8 @@
             <scope>provided</scope>
         </dependency>
 
+
+
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -791,6 +793,35 @@ public class UserTaskExecution extends Execution implements PageHelper {
 .....
 </root>
 ```
+
+Описание sql запроса состоит из нескольких элементов (xml тегов). Ниже приводится описание этих тегов и их атрибутов  
+
+* Тег \<sql\>  
+  Внутри тега sql описывается sql запрос к базе данных. Тег sql является обязательным.
+  
+  Пример 
+```
+   <getusers>
+            <sql>
+         <![CDATA[
+                SELECT 
+                   id,
+                   firstname,
+                   surname,
+                   patname,
+                   email
+                FROM some_users
+            </sql>
+          ]]>
+      </getusers>
+
+``` 
+      
+
+
+
+ 
+
 
 
   
