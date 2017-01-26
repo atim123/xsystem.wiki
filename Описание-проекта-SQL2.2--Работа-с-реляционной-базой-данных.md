@@ -802,8 +802,9 @@ public class UserTaskExecution extends Execution implements PageHelper {
   Пример 
 ```
    <getusers>
-            <sql>
+        <sql>
          <![CDATA[
+              
                 SELECT 
                    id,
                    firstname,
@@ -811,11 +812,44 @@ public class UserTaskExecution extends Execution implements PageHelper {
                    patname,
                    email
                 FROM some_users
+          ]]>
+         </sql>
+     </getusers>
+
+```  
+
+* Тег \<parameter\>  
+  Группа тегов parameter описывают позиционные параметры  sql запроса. Каждый тег описывает один позиционный параметр.  
+  Тегов parameter должно быть столько , сколько параметров содержит sql запрос.  
+  Так как тег описывает позиционный параметр порядок следования тегов  parameter важен, и должен совпадать с порядком  
+  следования позиционных параметров в запросе.
+  
+  Пример
+```
+  <updateusers>
+         <parameter type="string" name='id'/>
+          <parameter type="string" name='firstname'/>
+          <parameter type="string" name='id'/> 
+            <sql>
+         <![CDATA[
+                 update some_users set
+                   id=?,
+                   firstname=?
+                 where id=?
             </sql>
           ]]>
-      </getusers>
+    </updateusers>
+```
+ Фрагмент java кода иллюстрирующий вызов этого запроса
 
-``` 
+```
+     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params("id","4567","firstname","ВАСЯ"));
+```
+ В приведенном выше java коде параметр id задается один раз. А xml  ресурсе описывающем ресурс 
+ тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра
+
+
+
       
 
 
