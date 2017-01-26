@@ -843,7 +843,10 @@ public class UserTaskExecution extends Execution implements PageHelper {
  Фрагмент java кода иллюстрирующий вызов этого запроса
 
 ```
-     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params("id","4567","firstname","ВАСЯ"));
+     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params(
+                     "id","4567",
+                     "firstname","ВАСЯ"
+     ));
 ```
  В приведенном выше java коде параметр id задается один раз. А xml  ресурсе описывающем ресурс 
  тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра
