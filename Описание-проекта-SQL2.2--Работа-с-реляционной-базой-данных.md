@@ -843,13 +843,46 @@ public class UserTaskExecution extends Execution implements PageHelper {
  Фрагмент java кода иллюстрирующий вызов этого запроса
 
 ```
-     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params(
+     PAGE.dml(con, xml,"updateorder", PAGE.params(
                      "id","4567",
                      "firstname","ВАСЯ"
      ));
 ```
- В приведенном выше java коде параметр id задается один раз. А xml  ресурсе описывающем ресурс 
- тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра
+ В приведенном выше java коде параметр id задается один раз. А в xml  ресурсе описывающем ресурс 
+ тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра   
+ 
+ Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.
+     
+     *Атрибут name.  
+      Атрибут name предназначен для связывания контекста параметров с позиционными параметрами sql запроса. 
+      Приведенный выше пример иллюстрировал это.
+      
+```
+     PAGE.dml(con, xml,"updateorder", PAGE.params(
+                     "id","4567",
+                     "firstname","ВАСЯ"
+     ));
+```
+      В контекст параметров запроса было передано id со значением "4567" и firstname со значением "ВАСЯ"
+      В момент исполнения sql запроса позиционные параметры были проинициализированы следующим образом
+
+      <updateusers>
+         <parameter type="string" name='id'/>
+          <parameter type="string" name='firstname'/>
+          <parameter type="string" name='id'/> 
+            <sql>
+         <![CDATA[
+                 update some_users set
+                   id=?, <---------------------- "4567"
+                   firstname=? <---------------- "ВАСЯ"
+                 where id=? <------------------- "4567" 
+            </sql>
+          ]]>
+    </updateusers>
+```   
+    Первый позиционный параметр получил значение "4567" второй значение "ВАСЯ" и третий "4567"
+
+   
 
 
 
