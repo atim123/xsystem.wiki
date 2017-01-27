@@ -960,13 +960,59 @@ public class UserTaskExecution extends Execution implements PageHelper {
 
 ```
   <parameter type="string" name='id' />
+
 ```
 
+Механизм конвертирования описан в классе org.xsystem.sql2.convertor.DefaultConvertor
 
 
-  
-
+| Базовый тип aтрибута | Допустимые тип параметра        |
+| -------------------- |:-------------------------------:|
+| String.class         | String.class                    |
+|                      | Enum<?>                         | 
+|                      | Double.class                    |
+|                      | Float.class                     | 
+|                      | Integer.class                   |
+|                      | java.util.Date.class            |
+|                      | java.sql.Time.class             |
+|                      |                                 |
+| Long.class           | Long.class                      |
+|                      | Number.class                    |
+|                      | String.class                    |
+|                      | Character.class                 |
+|                      |                                 |
+| Double.class         | Double.class                    |
+|                      | Number.class                    |
+|                      | String.class                    |
+|                      | Character.class                 |
+|                      |                                 |
+| Boolean.class        | Boolean.class                   |
+|                      | String.class                    |            
+|                      |                                 |
+|                      |                                 |  
       
+
+
+protected Integer coerceToInteger(Object value) {
+
+        if (value instanceof Integer) {
+            return (Integer) value;
+        }
+        if (value instanceof Number) {
+            return Integer.valueOf(((Number) value).intValue());
+        }
+        if (value instanceof String) {
+            try {
+                return Integer.valueOf((String) value);
+            } catch (NumberFormatException e) {
+                throw new ConvertorException("Can't convert " + value + " to " + Integer.class);
+            }
+        }
+        if (value instanceof Character) {
+            return Integer.valueOf((short) ((Character) value).charValue());
+        }
+        throw new ConvertorException("Can't convert " + value + " to " + Integer.class);
+    }
 
 
 
