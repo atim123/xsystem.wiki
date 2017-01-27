@@ -928,6 +928,44 @@ public class UserTaskExecution extends Execution implements PageHelper {
 | NCLOB   | java.sql.NClob.class     | NCLOB    |
 | SQLXML   | java.sql.SQLXML.class       | SQLXML    |
 
+
+Класс PAGE поддерживает механизм конвертирования объектов разных типов.
+
+Пример
+```
+<get>
+            <parameter type="string" name='id' />
+             <sql>
+                SELECT 
+                id,
+                firstname,
+                surname,
+              FROM someuser
+              where id=?
+            </sql>
+  </get>
+```
+
+Фрагмен java кода
+
+   ```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+     
+     Integer id=4567;
+     Map<String, String> ret=PAGE.row(con, xml,"get", PAGE.params("id",id));
+```
+В качестве значения параметра id передается целое число 4567. В процессе обработки это число  
+будет конвертировано в строку. Это произойдет потому что в описание запроса параметр id описан как string
+
+```
+  <parameter type="string" name='id' />
+```
+
+
+
+  
+
       
 
 
