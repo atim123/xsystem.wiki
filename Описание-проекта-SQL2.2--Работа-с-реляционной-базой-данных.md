@@ -918,10 +918,10 @@ public class UserTaskExecution extends Execution implements PageHelper {
 | STRUCT     | java.sql.Struct.class      | STRUCT      | 
 | ARRAY     | java.sql.Array.class     | ARRAY     | 
 | BLOB     | java.sql.Blob.class   | BLOB    |
-| CLOB    | are neat             | CLOB    |
-| REF    | are neat             | REF    |
-| BOOLEAN   | are neat             | BOOLEAN    |
-| ROWID   | are neat             | ROWID    |            
+| CLOB    | java.sql.Clob.class         | CLOB    |
+| REF    | java.sql.Ref.class      | REF    |
+| BOOLEAN   | Boolean.class    | BOOLEAN    |
+| ROWID   | java.sql.RowId.class    | ROWID    |            
 | NCHAR   | are neat             | NCHAR    |
 | NVARCHAR   | are neat             | NVARCHAR    |            
 | LONGNVARCHAR   | are neat             | LONGNVARCHAR    |
