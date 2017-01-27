@@ -853,7 +853,8 @@ public class UserTaskExecution extends Execution implements PageHelper {
  
  Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.
      
-     *Атрибут name.  
+      Атрибут name. 
+   
       Атрибут name предназначен для связывания контекста параметров с позиционными параметрами sql запроса. 
       Приведенный выше пример иллюстрировал это.
       
