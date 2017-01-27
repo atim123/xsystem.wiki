@@ -1030,6 +1030,44 @@ public class UserTaskExecution extends Execution implements PageHelper {
   Aтрибут value позволяет вычислить значение позиционного параметра с помощью выражения.
   В качестве языка для этого выражения используется MVL https://github.com/imona/tutorial/wiki/MVEL-Guide 
 
+  Пример 
+```
+  <createuser>
+          <parameter type="string" name='firstname'/>
+          <parameter type="string" name="id" value="PAGE.guid()"/> 
+            <sql>
+         <![CDATA[
+                insert into some_users(
+                         firstname,
+                         id
+                ) values (
+                         ?,
+                         ?
+                )
+                returning  id as id     
+            ]]>
+         </sql>
+    </createuser>
+   ```
+
+   Фрагмен java кода
+
+   ```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret=PAGE.row(con, xml,"createuser", PAGE.params("firstname","bacz"));
+  ```
+ Приведенный выше пример иллюстрируют использование атрибута value.
+ SQL запрос требует двух позиционных параметров, а подается только один PAGE.params("firstname","bacz")
+ Второй параметр id вычисляется внутри описания sql запроса с помощью выражения MVEL, заданного внутри 
+ атрибута value 
+  
+ ```
+   <parameter type="string" name="id" value="PAGE.guid()"/>
+ ```    
+  
+
 
     
 
