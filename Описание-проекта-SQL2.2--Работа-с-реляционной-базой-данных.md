@@ -851,22 +851,24 @@ public class UserTaskExecution extends Execution implements PageHelper {
  В приведенном выше java коде параметр id задается один раз. А в xml  ресурсе описывающем ресурс 
  тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра   
  
- Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.
-     
-      Атрибут name. 
-   
+ Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.  
+  
+   * Aтрибут name 
+
       Атрибут name предназначен для связывания контекста параметров с позиционными параметрами sql запроса. 
       Приведенный выше пример иллюстрировал это.
       
-```
+     ```
      PAGE.dml(con, xml,"updateorder", PAGE.params(
                      "id","4567",
                      "firstname","ВАСЯ"
      ));
-```
+       ```
+     
+
       В контекст параметров запроса было передано id со значением "4567" и firstname со значением "ВАСЯ"
-      В момент исполнения sql запроса позиционные параметры были проинициализированы следующим образом
-```
+      В момент исполнения sql запроса позиционные параметры были проинициализированы следующим образом  
+      ```
       <updateusers>
          <parameter type="string" name='id'/>
           <parameter type="string" name='firstname'/>
@@ -880,10 +882,126 @@ public class UserTaskExecution extends Execution implements PageHelper {
             </sql>
           ]]>
     </updateusers>
-```   
+    ```   
+
     Первый позиционный параметр получил значение "4567" второй значение "ВАСЯ" 
     и третий "4567"
 
+   * Aтрибут type  
+
+     Атрибут type задает тип позиционного параметра
+     
+
+| Значение атрибута    | java type            |  jdbc type             |
+| -------------------- |:--------------------:|  --------------------: |
+| STRING          | String.class       | VARCHAR          |
+| BIT             | Boolean.class           | BIT               |
+| TINYINT        | Byte.class           | TINYINT                        |
+| SMALLINT        | Short.class             | TINYINT                        | 
+| INTEGER        | Integer.class            | INTEGER                   | 
+| FLOAT        | Double.class            | FLOAT                   | 
+| REAL        | Float.class           | REAL                | 
+| DOUBLE       | Double.class            | DOUBLE                |         
+| NUMERIC       | java.math.BigDecimal.class | NUMERIC                |             
+| DECIMAL       | java.math.BigDecimal.class     | DECIMAL                |             
+| CHAR       | String.class      | CHAR                | 
+| VARCHAR       | String.class             | VARCHAR                |             
+| LONGVARCHAR       | String.class            | LONGVARCHAR               | 
+| DATE       | java.sql.Date.class        | DATE               |          
+| TIME       | java.sql.Time.class          | TIME              |  
+| TIMESTAMP      |java.sql.Timestamp.class  | TIMESTAMP             |           
+| BINARY      | byte[].class          | BINARY             |
+| VARBINARY      | byte[].class    | VARBINARY             |
+| LONGVARBINARY      | byte[].class             | LONGVARBINARY            | 
+| OTHER      | Object.class           | OTHER           |            
+| JSON      | Object.class             |          |          
+| STRUCT     | java.sql.Struct.class      | STRUCT      | 
+| ARRAY     | java.sql.Array.class     | ARRAY     | 
+| BLOB     | java.sql.Blob.class   | BLOB    |
+| CLOB    | are neat             | CLOB    |
+| REF    | are neat             | REF    |
+| BOOLEAN   | are neat             | BOOLEAN    |
+| ROWID   | are neat             | ROWID    |            
+| NCHAR   | are neat             | NCHAR    |
+| NVARCHAR   | are neat             | NVARCHAR    |            
+| LONGNVARCHAR   | are neat             | LONGNVARCHAR    |
+| NCLOB   | are neat             | NCLOB    |
+| SQLXML   | are neat             | SQLXML    |
+| REF_CURSOR   | are neat             | REF_CURSOR    |  
+| TIME_WITH_TIMEZONE   | are neat             | TIME_WITH_TIMEZONE    |    
+| TIMESTAMP_WITH_TIMEZONE   | are neat             | TIMESTAMP_WITH_TIMEZONE   |
+
+            
+            
+            case Types.INTEGER:    
+                return Integer.class; 
+            case Types.BIGINT:
+                return Long.class;
+            case Types.FLOAT:
+                 return Double.class;
+            case Types.REAL:
+                return Float.class;
+            case Types.DOUBLE:
+                return Double.class;
+            case Types.NUMERIC:
+                return java.math.BigDecimal.class;
+            case Types.DECIMAL:
+                return java.math.BigDecimal.class;
+            case Types.CHAR:
+                return String.class;
+            case Types.LONGVARCHAR:
+                return String.class;
+            case Types.DATE:
+                return java.sql.Date.class;
+            case Types.TIME:
+                return java.sql.Time.class;
+            case Types.TIMESTAMP:
+                return java.sql.Timestamp.class;
+            case Types.BINARY:
+                return byte[].class;
+            case Types.VARBINARY:
+                return byte[].class;
+            case Types.LONGVARBINARY:
+                return byte[].class;
+            case Types.OTHER:
+                return Object.class;
+            case Types.JAVA_OBJECT:
+                throw new DataAccessException("Types.JAVA_OBJECT - not implemented ");
+            case Types.STRUCT:
+                return java.sql.Struct.class;
+            case Types.ARRAY:
+                return java.sql.Array.class;
+            case Types.BLOB:
+                return java.sql.Blob.class;
+            case Types.CLOB:
+                return java.sql.Clob.class;
+             case Types.REF:
+                 return java.sql.Ref.class;
+               case Types.BOOLEAN:
+                return Boolean.class;
+            case Types.ROWID:
+                 return java.sql.RowId.class;
+            case Types.NCHAR:
+                return String.class;
+            case Types.NVARCHAR:
+                return String.class;
+            case Types.LONGNVARCHAR:
+                return String.class;
+            case Types.NCLOB:
+                return java.sql.NClob.class;
+             case Types.SQLXML:
+                 return java.sql.SQLXML.class;
+            case Types.REF_CURSOR:
+                 throw new DataAccessException("Types.REF_CURSOR - not implemented ");
+            case Types.TIME_WITH_TIMEZONE:
+                throw new DataAccessException("Types.TIME_WITH_TIMEZONE - not implemented ");
+            case Types.TIMESTAMP_WITH_TIMEZONE:
+                throw new DataAccessException("Types.TIMESTAMP_WITH_TIMEZONE - not implemented ");
+            default:
+                throw new DataAccessException("invalid jdbc type -" + jdbcType);
+        }
+
+ 
    
 
 
