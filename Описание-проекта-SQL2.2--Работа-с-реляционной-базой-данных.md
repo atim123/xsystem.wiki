@@ -922,89 +922,11 @@ public class UserTaskExecution extends Execution implements PageHelper {
 | REF    | java.sql.Ref.class      | REF    |
 | BOOLEAN   | Boolean.class    | BOOLEAN    |
 | ROWID   | java.sql.RowId.class    | ROWID    |            
-| NCHAR   | are neat             | NCHAR    |
-| NVARCHAR   | are neat             | NVARCHAR    |            
-| LONGNVARCHAR   | are neat             | LONGNVARCHAR    |
-| NCLOB   | are neat             | NCLOB    |
-| SQLXML   | are neat             | SQLXML    |
-| REF_CURSOR   | are neat             | REF_CURSOR    |  
-| TIME_WITH_TIMEZONE   | are neat             | TIME_WITH_TIMEZONE    |    
-| TIMESTAMP_WITH_TIMEZONE   | are neat             | TIMESTAMP_WITH_TIMEZONE   |
-
-            
-            
-            case Types.INTEGER:    
-                return Integer.class; 
-            case Types.BIGINT:
-                return Long.class;
-            case Types.FLOAT:
-                 return Double.class;
-            case Types.REAL:
-                return Float.class;
-            case Types.DOUBLE:
-                return Double.class;
-            case Types.NUMERIC:
-                return java.math.BigDecimal.class;
-            case Types.DECIMAL:
-                return java.math.BigDecimal.class;
-            case Types.CHAR:
-                return String.class;
-            case Types.LONGVARCHAR:
-                return String.class;
-            case Types.DATE:
-                return java.sql.Date.class;
-            case Types.TIME:
-                return java.sql.Time.class;
-            case Types.TIMESTAMP:
-                return java.sql.Timestamp.class;
-            case Types.BINARY:
-                return byte[].class;
-            case Types.VARBINARY:
-                return byte[].class;
-            case Types.LONGVARBINARY:
-                return byte[].class;
-            case Types.OTHER:
-                return Object.class;
-            case Types.JAVA_OBJECT:
-                throw new DataAccessException("Types.JAVA_OBJECT - not implemented ");
-            case Types.STRUCT:
-                return java.sql.Struct.class;
-            case Types.ARRAY:
-                return java.sql.Array.class;
-            case Types.BLOB:
-                return java.sql.Blob.class;
-            case Types.CLOB:
-                return java.sql.Clob.class;
-             case Types.REF:
-                 return java.sql.Ref.class;
-               case Types.BOOLEAN:
-                return Boolean.class;
-            case Types.ROWID:
-                 return java.sql.RowId.class;
-            case Types.NCHAR:
-                return String.class;
-            case Types.NVARCHAR:
-                return String.class;
-            case Types.LONGNVARCHAR:
-                return String.class;
-            case Types.NCLOB:
-                return java.sql.NClob.class;
-             case Types.SQLXML:
-                 return java.sql.SQLXML.class;
-            case Types.REF_CURSOR:
-                 throw new DataAccessException("Types.REF_CURSOR - not implemented ");
-            case Types.TIME_WITH_TIMEZONE:
-                throw new DataAccessException("Types.TIME_WITH_TIMEZONE - not implemented ");
-            case Types.TIMESTAMP_WITH_TIMEZONE:
-                throw new DataAccessException("Types.TIMESTAMP_WITH_TIMEZONE - not implemented ");
-            default:
-                throw new DataAccessException("invalid jdbc type -" + jdbcType);
-        }
-
- 
-   
-
-
+| NCHAR   | String.class            | NCHAR    |
+| NVARCHAR   | String.class           | NVARCHAR    |            
+| LONGNVARCHAR   | String.class            | LONGNVARCHAR    |
+| NCLOB   | java.sql.NClob.class     | NCLOB    |
+| SQLXML   | java.sql.SQLXML.class       | SQLXML    |
 
       
 
