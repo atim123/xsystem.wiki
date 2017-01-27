@@ -865,7 +865,7 @@ public class UserTaskExecution extends Execution implements PageHelper {
 ```
       В контекст параметров запроса было передано id со значением "4567" и firstname со значением "ВАСЯ"
       В момент исполнения sql запроса позиционные параметры были проинициализированы следующим образом
-
+```
       <updateusers>
          <parameter type="string" name='id'/>
           <parameter type="string" name='firstname'/>
@@ -880,7 +880,8 @@ public class UserTaskExecution extends Execution implements PageHelper {
           ]]>
     </updateusers>
 ```   
-    Первый позиционный параметр получил значение "4567" второй значение "ВАСЯ" и третий "4567"
+    Первый позиционный параметр получил значение "4567" второй значение "ВАСЯ" 
+    и третий "4567"
 
    
 
