@@ -1002,143 +1002,36 @@ public class UserTaskExecution extends Execution implements PageHelper {
 |                      | Number.class                    |
 |                      | String.class                    |
 |                      | Character.class                 |
-
-      protected Character coerceToCharacter(Object value) {
-
-        if (value instanceof Character) {
-            return (Character) value;
-        }
-        if (value instanceof Number) {
-            return Character.valueOf((char) ((Number) value).shortValue());
-        }
-        if (value instanceof String) {
-            return Character.valueOf(((String) value).charAt(0));
-        }
-        throw new ConvertorException("Can't convert " + value + " to " + Character.class);
-    }
-
-    @SuppressWarnings("unchecked")
-    protected <T extends Enum<T>> T coerceToEnum(Object value, Class<T> type) {
-        if (value == null || "".equals(value)) {
-            return null;
-        }
-        if (type.isInstance(value)) {
-            return (T) value;
-        }
-        if (value instanceof String) {
-            try {
-                return Enum.valueOf(type, (String) value);
-            } catch (IllegalArgumentException e) {
-                throw new ConvertorException("Can't convert " + value + " to " + type);
-            }
-        }
-        throw new ConvertorException("Can't convert " + value + " to " + type);
-    }
-
-    protected java.sql.Date coerceToSqlDate(Object value) {
-        if (value instanceof java.sql.Date) {
-            return (java.sql.Date) value;
-        }
-
-        if (value instanceof Long) {
-            Long l = (Long) value;
-            java.sql.Date d = new java.sql.Date(l);
-            return d;
-        }
-
-        if (value instanceof java.util.Date) {
-            java.util.Date jd = (java.util.Date) value;
-            Long l = jd.getTime();
-            java.sql.Date d = new java.sql.Date(l);
-            return d;
-        }
-
-        if (value instanceof String) {
-            String s = (String) value;
-            try {
-                long l = ISODateTimeFormat.dateTimeNoMillis().parseMillis(s);
-
-                java.sql.Date d = new java.sql.Date(l);
-                return d;
-            } catch (UnsupportedOperationException | IllegalArgumentException ex) {
-                throw new ConvertorException("Can't convert " + value + " to " + java.sql.Date.class);
-            }
-        }
-
-        throw new ConvertorException("Can't convert " + value + " to " + java.sql.Date.class);
-    }
-
-    protected java.sql.Timestamp coerceToSqlTimestamp(Object value) {
-        if (value instanceof java.sql.Timestamp) {
-            return (java.sql.Timestamp) value;
-        }
-        if (value instanceof java.util.Date) {
-            java.util.Date jd = (java.util.Date) value;
-            Long l = jd.getTime();
-            java.sql.Timestamp d = new java.sql.Timestamp(l);
-            return d;
-        }
-
-        if (value instanceof String) {
-            String s = (String) value;
-            try {
-                long l = ISODateTimeFormat.dateTimeNoMillis().parseMillis(s);
-
-                java.sql.Timestamp d = new java.sql.Timestamp(l);
-                return d;
-            } catch (UnsupportedOperationException | IllegalArgumentException ex) {
-                throw new ConvertorException("Can't convert " + value + " to " + java.sql.Timestamp.class);
-            }
-        }
-
-        throw new ConvertorException("Can't convert " + value + " to " + java.sql.Timestamp.class);
-    }
-
-    protected java.sql.Time coerceToSqlTime(Object value) {
-        if (value instanceof java.sql.Time) {
-            return (java.sql.Time) value;
-        }
-        if (value instanceof java.util.Date) {
-            java.util.Date jd = (java.util.Date) value;
-            Long l = jd.getTime();
-            java.sql.Time d = new java.sql.Time(l);
-            return d;
-        }
-        if (value instanceof String) {
-            String s = (String) value;
-            try {
-                java.sql.Time t = java.sql.Time.valueOf(s);
-                return t;
-            } catch (UnsupportedOperationException | IllegalArgumentException ex) {
-                throw new ConvertorException("Can't convert " + value + " to " + java.sql.Time.class);
-            }
-        }
-        throw new ConvertorException("Can't convert " + value + " to " + java.sql.Time.class);
-    }
-
-    java.util.Date coerceToDate(Object value) {
-        if (value instanceof java.util.Date) {
-            return (java.util.Date) value;
-        }
-        if (value instanceof String) {
-            String s = (String) value;
-            try {
-                long l = ISODateTimeFormat.dateTimeNoMillis().parseMillis(s);
-
-                java.util.Date d = new java.util.Date(l);
-                return d;
-            } catch (UnsupportedOperationException | IllegalArgumentException ex) {
-                throw new ConvertorException("Can't convert " + value + " to " + java.util.Date.class);
-            }
-        }
-        throw new ConvertorException("Can't convert " + value + " to " + java.util.Date.class);
-    }
+|                      |                                 |
+| Character.class      | Character.class                 |
+|                      | Number.class                    |
+|                      | String.class                    |
+|                      |                                 |
+| java.sql.Date.class  | java.sql.Date.class             |
+|                      | Long.class                      |
+|                      | java.util.Date.class            |
+|                      | String.class                    |
+|                      |                                 |
+| java.sql.Timestamp.class   | java.sql.Timestamp.class  |
+|                      | java.util.Date                  |     
+|                      | String.class                    |     
+|                      |                                 |     
+| java.sql.Time.class  | java.sql.Time.class             |
+|                      | java.util.Date.class            |    
+|                      | String.class                    |     
+|                      |                                 |     
+| java.util.Date.class | java.util.Date.class            |                 
+|                      | String.class                    |     
+|                      |                                 |
 
 
 
+* Aтрибут value
+  Aтрибут value позволяет вычислить значение позиционного параметра с помощью выражения.
+  В качестве языка для этого выражения используется MVL https://github.com/imona/tutorial/wiki/MVEL-Guide 
 
- 
 
+    
 
 
   
