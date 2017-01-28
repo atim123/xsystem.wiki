@@ -1253,7 +1253,10 @@ SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(p
 
  ``` 
 
-
+Функция path
+имеет следующую сигнатуру Object path(String path)
+Данный фреймворк использует org.apache.commons.jxpath https://commons.apache.org/proper/commons-jxpath/
+Этот Фреймворк позволяет использовать 
   
 
 
