@@ -726,6 +726,54 @@ public class UserTaskExecution extends Execution implements PageHelper {
 
 ``` 
 
+**Класс SQL**
+
+В некоторых случаях возникает необходимость описывать тексты sql запросов не в отдельном ресурсе, а непосредственно  
+в коде. Для этих целей существует класс  org.xsystem.sql2.page.SQL
+
+Ниже приводится его описание
+ ```
+public class SQL {
+          
+     public static Object[] arglist(Object... args)
+
+     public static Object exec(Connection connection, String sql)
+    
+     public static Object exec(Connection connection, String sql, Object[] params)
+     
+     public static List list(Connection connection, String sql, Object[] params)
+     
+     public static List list(Connection connection, String sql)
+
+     public static Map row(Connection connection, String sql)
+     
+    public static Object exec(Connection connection, String sql, Object[] params,boolean singleRow)
+ 
+}
+
+ ```
+Пример использования
+
+ ```
+   public void onCreateConnection(Connection connection) {
+        Subject subject = SecurityUtils.getSubject();
+        Session session = subject.getSession();
+        Object principal = subject.getPrincipal();
+        Object id = session.getAttribute("id");
+        if (id == null) {
+            SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(principal));
+        }
+    
+
+ ```
+
+В приведенном выше примере фрагмент кода   
+```
+SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(principal));
+```
+иллюстрирует  описание sql запроса непосредственно в java коде
+
+
 **Описание структуры хml для SQL запросов* 
 
 Как было показано выше sql запросы оформляются в хml документах.  
@@ -1065,7 +1113,63 @@ public class UserTaskExecution extends Execution implements PageHelper {
   
  ```
    <parameter type="string" name="id" value="PAGE.guid()"/>
- ```    
+ ``` 
+
+* Aтрибут if 
+  Данный атрибут служит для условной инициализации позиционного параметра.    
+  Позиционный параметр будет проинициализирован если значение MVEL выражения истина то значение параметра 
+  будет проинициализировано.
+  
+  Пример
+ 
+  ```
+
+    <get>
+            <parameter type="string" 
+             name='id' 
+             if="!PAGE.exist('patientid')" 
+             value="'14567'" />
+            <parameter type="string" 
+             name='id' 
+             if="PAGE.exist('patientid')" 
+             value="patientid" />
+            <sql>
+                SELECT 
+                id,
+                firstname,
+                 email,
+                phone      
+                FROM someuser
+                where id=?
+            </sql>
+        </get>
+
+  ```
+  Первый фрагмент java кода
+  
+  ```
+    Connection con=getConnection();
+     Document   xml=getDocument();
+
+     List ret=PAGE.list(con, xml,"createuser", PAGE.params());
+
+  ```
+  Параметр 'patientid' не задан . Параметр id будет проинициализирован значением '14567'
+
+
+  Второй фрагмент java кода
+  
+  ```
+    Connection con=getConnection();
+     Document   xml=getDocument();
+
+     List ret=PAGE.list(con, xml,"createuser", PAGE.params("patientid","UUUUUU"));
+
+  ```
+  Параметр 'patientid' задан . Параметр id будет проинициализирован значением 'UUUUUU'
+
+
+  Ниже приводится список дополнительных функций к  
   
 
 
