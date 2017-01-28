@@ -566,10 +566,6 @@ import java.util.Map;
 import java.util.stream.Stream;
 import org.w3c.dom.Document;
 
-/**
- *
- * @author atimofeev
- */
 public interface PageHelper {
     public Connection getConnection();
     public Document   getDocument();
@@ -774,7 +770,8 @@ SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(p
 иллюстрирует  описание sql запроса непосредственно в java коде
 
 
-**Описание структуры хml для SQL запросов* 
+
+**Описание структуры хml для SQL запросов** 
 
 Как было показано выше sql запросы оформляются в хml документах.  
 Нет ни каких особенных требований к структуре этих документов. Есть требования к фрагментам этих документов,  
@@ -1169,11 +1166,92 @@ SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(p
   Параметр 'patientid' задан . Параметр id будет проинициализирован значением 'UUUUUU'
 
 
-  Ниже приводится список дополнительных функций к  
-  
+  Ниже приводится список дополнительных функций которые могут использоваться в MVEL выражениях.
+  Приведенные ниже функции реализованы в классах   
+  org.xsystem.sql2.page.functions.PageFunctions и org.xsystem.sql2.page.functions.SqlFunctions
 
+  Функции org.xsystem.sql2.page.functions.PageFunctions
+  Эта группа функций в MVEL выражениях имеет префикс PAGE
 
+  Ниже приведено краткое описание класса PageFunctions
+
+  ```
+   public class PageFunctions {
     
+    public List list(Object... values)
+    
+    public Set set(Object... values)
+
+    public Map structure(Object... args)
+    
+    public Boolean in(String path, Object... values)
+
+    public Object path(String path)
+
+    public Boolean exist(String path)
+
+    public String guid()
+
+    public boolean isGuid(Object obj)
+    
+    public boolean isBytes(Object o)
+
+    public boolean isMap(Object o)
+
+    public boolean isList(Object o)
+
+    public boolean isString(Object o)
+
+    public boolean isNumber(Object o)
+
+    public boolean isLong(Object o)
+
+    public boolean isInt(Object o)
+
+    public boolean isDouble(Object o) 
+    
+
+    public String nowISODateAsString()
+}
+
+  ```
+ Функция List 
+ имеет следующую сигнатуру List  list(Object... values)
+ 
+ Пример
+ Фрагмент MVEL выражения
+ ```
+   PAGE.list("AAAA","BBBB","CCC")
+ ``` 
+ Результат исполнения
+ ```
+   ["AAAA","BBBB","CCC"]
+
+ ``` 
+  Функция set 
+ имеет следующую сигнатуру Set  set(Object... values)
+ Данная функция в качестве результата возвращает множество сконструированное из переданных ей параметров.
+  
+  Пример
+ Фрагмент MVEL выражения
+ ```
+   PAGE.set("AAAA","BBBB","CCC")
+ ```
+
+Функция structure 
+ имеет следующую сигнатуру Map  structure(Object... values)
+ Конструирует Map из переданных ей параметров
+
+    Пример
+ Фрагмент MVEL выражения
+ ```
+   PAGE.structure("name","ВАСЯ","age",15)
+ ```
+Результат исполнения
+ ```
+   {"name":"ВАСЯ","age":15}
+
+ ``` 
 
 
   
