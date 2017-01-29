@@ -1819,12 +1819,56 @@ where id=?
   Этот servlet реализован в пакете org.xsystem.sql2.http.  
   С его помощью реализуются rest методы для работы с базой данных   
 
+  
+ Подключение PageServlet2 к веб приложению.
+
+ Ниже приводится фрагмент файла web.xml иллюстрирующий подключение этого сервлета 
+
+```
+
+    <servlet>
+        <servlet-name>PageServlet</servlet-name>
+        <servlet-class>org.xsystem.sql2.http.PageServlet2</servlet-class>
+         <init-param>
+            <param-name>repository</param-name>
+            <param-value>/SQL/main.xml</param-value>
+        </init-param>
+    </servlet>
+    
+    <servlet-mapping>
+        <servlet-name>PageServlet</servlet-name>
+        <url-pattern>/rest/db/*</url-pattern>
+    </servlet-mapping> 
 
 
-   
+ ```  
  
+Сервлет org.xsystem.sql2.http.PageServlet2 имеет параметр repository. Значение этого параметра файл в котором опредялются
+все rest методы. 
 
+ ```
+  <init-param>
+            <param-name>repository</param-name>
+            <param-value>/SQL/main.xml</param-value>
+  </init-param>
+ ```
+Путь к файлу ,к примеру /SQL/main.xml, Задается относительно корня веб приложения. 
 
+Пример
+```
+ webapp +
+        |
+        +images
+        |
+        +js
+        |
+        +META-INF
+        |
+        +SQL--+
+        |     |
+        |     +--main.xml
+              |
+``` 
 
 
 
