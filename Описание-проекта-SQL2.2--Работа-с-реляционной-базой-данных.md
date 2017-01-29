@@ -1377,6 +1377,62 @@ PATH (первый параметр) совпадет хотя бы с одни�
   
  
  ```
+Эта группа функций в MVEL выражениях имеет префикс SQL .
+
+В некоторых случаях возникает необходимость присвоить значение  позиционного параметра с помощью несложного  
+sql запроса. Это можно сделать с помощью представленной выше группы функций.
+
+
+  Пример
+ 
+  ```
+
+    <get>
+            <parameter type="string" 
+             name='id' 
+             if="!PAGE.exist('patientid')" 
+             value="SQL.rowValue('select curentuserid() as patientid','patientid')" />
+            <parameter type="string" 
+             name='id' 
+             if="PAGE.exist('patientid')" 
+             value="patientid" />
+            <sql>
+                SELECT 
+                id,
+                firstname,
+                 email,
+                phone      
+                FROM someuser
+                where id=?
+            </sql>
+        </get>
+
+  ```
+  Первый фрагмент java кода
+  
+  ```
+    Connection con=getConnection();
+     Document   xml=getDocument();
+
+     List ret=PAGE.list(con, xml,"createuser", PAGE.params());
+
+  ```
+  Параметр 'patientid' не задан . Параметр id будет проинициализирован значением , которое вернет 
+  sql запрос  select curentuserid() as patientid
+
+
+
+  Второй фрагмент java кода
+  
+  ```
+    Connection con=getConnection();
+     Document   xml=getDocument();
+
+     List ret=PAGE.list(con, xml,"createuser", PAGE.params("patientid","6F9619FF-8B86-D011-B42D-00CF4FC964FF"));
+
+  ```
+  Параметр 'patientid' задан . Параметр id будет проинициализирован значением '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
+
 
   
 
