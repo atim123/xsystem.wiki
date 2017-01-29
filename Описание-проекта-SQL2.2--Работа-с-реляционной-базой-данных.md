@@ -1349,8 +1349,35 @@ PATH (первый параметр) совпадет хотя бы с одни�
    
   Назначение этих функций - проверка принадлежности переданного параметра данному типу    
 
+
+Функция nowISODateAsString
+имеет следующую сигнатуру String nowISODateAsString()
+Данная функция возвращает текущую дату как строку в формате ISO-8601
+
+
+
+Ниже приведено краткое описание класса SqlFunctions
+
+ ```
+   public class SqlFunctions {
+
+    public  Object[] arglist(Object... args)
+        
+    public Object exec(String sql, Object... values)
+    
+    
+    public Object row(String sql) {
+    
+    public Object row(String sql, Object[] values)
+    
+    public Object rowValue(String sql,String fld) 
+    
+    public Object rowValue(String sql,String fld, Object[] values)
+}
   
-    public String nowISODateAsString()
+ 
+ ```
+
   
 
 
