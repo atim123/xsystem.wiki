@@ -1431,14 +1431,121 @@ sql запроса. Это можно сделать с помощью пред�
      List ret=PAGE.list(con, xml,"createuser", PAGE.params("patientid","6F9619FF-8B86-D011-B42D-00CF4FC964FF"));
 
   ```
-  Параметр 'patientid' задан . Параметр id будет проинициализирован значением '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
+  Параметр 'patientid' задан . 
+  Он будет проинициализирован значением '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
+
+
+
+* Тег \<define\>  
+  Группа тегов define в основном предназначена для использование техники макроподстановки.
+
+Пример 
+
+```
+<getdetails>
+            <define    type="string" name="sql" if="id==null"> 
+                " SELECT code, good, bad
+                FROM rfhir.v_gl_being_activity_mood
+                where clz='1'"
+            </define>
+            <define    type="string" name="sql" if="id!=null" > 
+                "select code,
+                quantity
+                from rfhir.v_obs_being_activity_mood_related
+                where id=?"
+            </define>
+            
+            <parameter type="string" name="id" if="id!=null"/>
+            
+            <sql>
+                @{sql}
+            </sql>
+        </getdetails>
+
+```
+  
+Первый Фрагмент java кода
+
+```
+List ret=PAGE.list(con, xml,"getdetails", PAGE.params());
+
+```
+При обработки запроса первыми вычисляются все секции заданные тегом \<define\>  
+В данном случае параметры запроса не заданы.  
+
+Для этой секции \<define    type="string" name="sql" if="id==null"\>
+
+Условие if="id==null" вернет значение true 
+
+А для этой секции   \<define    type="string" name="sql" if="id!=null" \>
+
+Условие if="id==null" вернет значение false
+
+ Будет вычислено выражение определенное теле в первой секции define
+
+```
+<define    type="string" name="sql" if="id==null"> 
+                " SELECT code, good, bad
+                FROM rfhir.v_gl_being_activity_mood
+                where clz='1'"
+  </define>
+```
+
+Результат будет помещен в переменную с именем sql . Имя переменной задается атрибутом name  ``` name="sql" ```
+Переменная sql будет содержать следующий sql запрос  
+
+```
+SELECT code, good, bad
+     FROM rfhir.v_gl_being_activity_mood
+ where clz='1'
+```
+
+Этот запрос не имеет позиционных параметров
+Для того что бы запрос не имел параметров В секции \<parameter\> используется следующая техника
+```
+<parameter type="string" name="id" if="id!=null"/>
+```
+
+Будет вычислено значение атрибута if , заданное выражением ``` id!=null ```  
+Оно вернет false.  Позиционный параметр id не будет участвовать при исполнение запроса.
+
+В секции /<sql/> определена макроподстановка.
+Синтаксис макроподстановок описан в документации MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
+
+```
+            <sql>
+                @{sql}
+            </sql>
+```
+После того как макроподстановка будет разрешена секция \<sql\> будет иметь такой вид
+ 
+```
+            <sql>
+               SELECT code, good, bad
+                 FROM rfhir.v_gl_being_activity_mood
+               where clz='1'
+                
+            </sql>
+```
+
+После всех этих преобразований хml ресурс описывающий это запрос примет такой вид.
+
+```
+<getdetails>
+            
+            <sql>
+               SELECT code, good, bad
+                FROM rfhir.v_gl_being_activity_mood
+                where clz='1'
+             </sql>
+ </getdetails>
+
+```
+
+
 
 
   
-
-
-
-
 
 
    
