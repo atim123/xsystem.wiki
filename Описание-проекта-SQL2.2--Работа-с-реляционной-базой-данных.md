@@ -1479,7 +1479,7 @@ List ret=PAGE.list(con, xml,"getdetails", PAGE.params());
 
 А для этой секции   \<define    type="string" name="sql" if="id!=null" \>
 
-Условие if="id==null" вернет значение false
+Условие if="id!=null" вернет значение false
 
  Будет вычислено выражение определенное теле в первой секции define
 
@@ -1542,10 +1542,288 @@ SELECT code, good, bad
 
 ```
 
+Второй Фрагмент java кода
 
+```
+List ret=PAGE.list(con, xml,"getdetails", PAGE.params("id","6F9619FF-8B86-D011-B42D-00CF4FC964FF"));
 
+```
+При обработки запроса первыми вычисляются все секции заданные тегом \<define\>  
+В данном случае параметр запроса задан  PAGE.params("id","6F9619FF-8B86-D011-B42D-00CF4FC964FF").  
 
+Для этой секции \<define    type="string" name="sql" if="id==null"\>
+
+Условие if="id==null" вернет значение false 
+
+А для этой секции   \<define    type="string" name="sql" if="id!=null" \>
+
+Условие if="id!=null" вернет значение true
+
+ Будет вычислено выражение определенное теле в втрой секции define
+
+```
+<define    type="string" name="sql" if="id!=null" > 
+                "select code,
+                quantity
+                from rfhir.v_obs_being_activity_mood_related
+                where id=?"
+</define>
+
+```
+
+Результат будет помещен в переменную с именем sql . Имя переменной задается атрибутом name  ``` name="sql" ```
+Переменная sql будет содержать следующий sql запрос  
+
+```
+select code,
+       quantity
+from rfhir.v_obs_being_activity_mood_related
+where id=?
+
+```
+
+Этот запрос  имеет один позиционный параметров и необходимо в секции parameter его задать.
+```
+<parameter type="string" name="id" if="id!=null"/>
+```
+
+Будет вычислено значение атрибута if , заданное выражением ``` id!=null ```  
+Оно вернет true.  Позиционный параметр id будет участвовать при исполнение запроса.
+
+В секции /<sql/> определена макроподстановка.
+Синтаксис макроподстановок описан в документации MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
+
+```
+            <sql>
+                @{sql}
+            </sql>
+```
+После того как макроподстановка будет разрешена секция \<sql\> будет иметь такой вид
+ 
+```
+            <sql>
+
+                select code,
+                      quantity
+                from rfhir.v_obs_being_activity_mood_related
+                where id=?
+               
+            </sql>
+```
+
+После всех этих преобразований хml ресурс описывающий это запрос примет такой вид.
+
+```
+<getdetails>
+            <parameter type="string" name="id" />
+            <sql>
+               select code,
+                      quantity
+                from rfhir.v_obs_being_activity_mood_related
+                where id=?
+             </sql>
+ </getdetails>
+
+```
+
+Описание тега \<define\> 
+
+Данный тег имеет следующие атрибуты  
+
+Атрибут type определяет тип заданного в теле тега выражения  
+
+Атрибут name определяет переменную куда будет присвоено вычисленное заданного в теле тега выражение
+
+Атрибут if задает условие когда данная секция будет вычисляться
   
+      
+   
+  
+  
+Технику define можно использовать для группы запросов. Для этих целей используется  
+тег \<definitions\> . Внутри этого тега задаются теги \<define\>.   
+
+Пример \<define\>
+
+```
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+    <definitions>
+        <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneral"
+        </define>
+        <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneralrelated"
+        </define>
+        <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkers"
+        </define>
+        <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkersrelated"
+        </define>
+        
+    </definitions>
+    
+    <obs4>
+        
+        <masterlist>
+            <parameter type="string" 
+               name='id'
+               if="!PAGE.exist('patientid')" 
+               value="SQL.rowValue('select rfhir.curentuserid() as patientid','patientid')" />
+                <parameter type="string" name='id' if="PAGE.exist('patientid')" value="patientid" />
+                <sql>
+                SELECT id,
+                status,
+                comments,
+                appliesdatetime
+                FROM @{obs4mastertable}
+                where patientid=?
+                order by appliesdatetime desc
+            </sql>
+        </masterlist>
+        
+        <getmaster>
+            <parameter type="string" name="id"/>
+            <sql>
+                select 
+                id ,
+                comments,
+                appliesdatetime
+                from @{obs4mastertable}
+                where id=?
+            </sql>
+        </getmaster>
+
+   ...
+  ```
+Приведенное выше описание группы sql запроса эквивалентно следующему
+
+Пример  
+```
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+        
+    <obs4>
+        
+        <masterlist>
+            <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneral"
+            </define>
+            <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneralrelated"
+           </define>
+           <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkers"
+           </define>
+           <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkersrelated"
+           </define>
+            <parameter type="string" 
+               name='id'
+               if="!PAGE.exist('patientid')" 
+               value="SQL.rowValue('select rfhir.curentuserid() as patientid','patientid')" />
+                <parameter type="string" name='id' if="PAGE.exist('patientid')" value="patientid" />
+                <sql>
+                SELECT id,
+                status,
+                comments,
+                appliesdatetime
+                FROM @{obs4mastertable}
+                where patientid=?
+                order by appliesdatetime desc
+            </sql>
+        </masterlist>
+        
+        <getmaster>
+            <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneral"
+            </define>
+            <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneralrelated"
+           </define>
+           <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkers"
+           </define>
+           <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkersrelated"
+           </define> 
+            <parameter type="string" name="id"/>
+            <sql>
+                select 
+                id ,
+                comments,
+                appliesdatetime
+                from @{obs4mastertable}
+                where id=?
+            </sql>
+        </getmaster>
+
+   ...
+  ```
+
+В приведенном выше примере два sql запроса имеют одинаковые секции define. С помощью тега  \<definitions\>
+эти описания собраны в одну группу и вынесены из описания этих sql запросов.
+
+```
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+    <definitions>
+        <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneral"
+        </define>
+        <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','bloodgeneral')"> 
+            "rfhir.v_obs_bloodgeneralrelated"
+        </define>
+        <define    type="string" name="obs4mastertable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkers"
+        </define>
+        <define    type="string" name="obs4detailtable" if="PAGE.in('obs4type','tumormarkers')"> 
+            "rfhir.v_obs_tumormarkersrelated"
+        </define>
+        
+    </definitions>
+
+```   
+
+   
+   
+Расширения написанные для работы с ORACLE.
+  
+Пример 
+```
+<test24>
+        <parameter type="string" name="ID" in="true"/>
+        <parameter arraytype="COMPLEX_ARR2" name="EMPLOYEE"/>
+        <parameter type="string" name="ID" out="true"/>
+        <parameter type="ARRAY" objecttype="COMPLEX_ARR2" name="EMPLOYEE" out="true"/>
+        <sql> 
+        BEGIN INSERT 
+            INTO COMPLEXARR2 (id,EMPLOYEE) VALUES(?, ?) RETURNING ID, EMPLOYEE INTO ?, ?; 
+        END;
+        </sql>    
+ </test24>
+```
+
+Атрибут objecttype позволяет опредилить пользовательский тип данных к примеру "COMPLEX_ARR2"
+В определение параметров можно указать что это за параметр входной in="true" (по умолчанию все 
+параметры являются входными) , или выходной out="true"
+
+
+   
+ 
+
+
+
+
+
+
 
 
    
