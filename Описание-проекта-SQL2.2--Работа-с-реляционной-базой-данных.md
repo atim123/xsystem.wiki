@@ -1891,15 +1891,59 @@ where id=?
 </page>
 ```
 Далее приводится описание элементов этого документа.
-Документ должен иметь корневой тег
+
+Документ должен иметь корневой тег \<page\>
 
 
+###  Тег \<connectionmanager\>   
 
+Тег \<connectionmanager\> ределяет реализацию интерфейса ConnectionManager .
+Интерфейс реализован в org.xsystem.sql2.http.ConnectionManager 
 
+Ниже приводится описание этого интерфейса
 
+```
+package org.xsystem.sql2.http;
 
+import java.sql.Connection;
+
+public interface ConnectionManager {
+    public Connection create(String name);
+
+```
+В настоящий момент существует только одна реализация этого интерфейса JNDIConnectionManager.
+Эта реализация описана в классе org.xsystem.sql2.http.impl.JNDIConnectionManager
+
+Ниже приводится описание этого класса.
    
-  
+```
+package org.xsystem.sql2.http.impl;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.sql.DataSource;
+import org.xsystem.sql2.http.ConnectionManager;
+import org.xsystem.utils.Auxilary;
+
+public class JNDIConnectionManager implements ConnectionManager{
+
+   @Override
+    public Connection create(String dsName) {
+        try {
+            InitialContext cxt = new InitialContext();
+
+            DataSource ds = (DataSource) cxt.lookup(dsName);
+            Connection ret = ds.getConnection();
+            return ret;
+        } catch (NamingException | SQLException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+}
+
+```  
    
 
 
