@@ -2089,14 +2089,14 @@ SQL запрос соответствующий этому rest методу.
 
 ```
 <create1>
-   <parameter type="string" name="fname"/>   <---------------<fname>json/fname</fname>
-    <parameter type="string" name="mname" /> <---------------<mname>json/mname</mname>
-    <parameter type="string" name="sname"/> <-----------------<sname>json/sname</sname>
-    <parameter type="string" name="gender" /> <---------------<gender>json/gender</gender>
-    <parameter type="string"  name="birthdate" /> <------------<birthdate>json/birthdate</birthdate>
-    <parameter type="string"  name="organizationid" /> <-------<organizationid>json/organizationid</organizationid> 
-    <parameter type="string" name="id" value="PAGE.guid()"/>
-    <parameter out="true" type="string" name="id"/> 
+ <parameter type="string" name="fname"/>   <-------------<fname>json/fname</fname>
+ <parameter type="string" name="mname" /> <--------------<mname>json/mname</mname>
+ <parameter type="string" name="sname"/> <---------------<sname>json/sname</sname>
+ <parameter type="string" name="gender" /> <-------------<gender>json/gender</gender>
+ <parameter type="string"  name="birthdate" /> <----------<birthdate>json/birthdate</birthdate>
+ <parameter type="string"  name="organizationid" /> <-----<organizationid>json/organizationid</organizationid> 
+ <parameter type="string" name="id" value="PAGE.guid()"/>
+ <parameter out="true" type="string" name="id"/> 
 ```  
 
 
