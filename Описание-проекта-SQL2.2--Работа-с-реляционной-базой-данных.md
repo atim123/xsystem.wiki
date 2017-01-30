@@ -1976,7 +1976,7 @@ public class JNDIConnectionManager implements ConnectionManager{
 ```
 
 Путь доступа задается относительно корня веб приложения
-
+```
  webapp +
         +SQL--+
         |     |
@@ -2008,8 +2008,35 @@ public class JNDIConnectionManager implements ConnectionManager{
 Внутри тега \<action\> содержится элемент \<patern>\
 
 Элемент <patern> это regexp выражение. С его помощью задается url для rest метода,
-который описывает данный "action"  
-   
+который описывает данный "action" .
+
+В web.xml базовый url для доступа к PageServlet задан как /rest/db/*
+
+```
+<servlet-mapping>
+        <servlet-name>PageServlet</servlet-name>
+        <url-pattern>/rest/db/*</url-pattern>
+</servlet-mapping> 
+```
+
+Элемент ```<patern>^\/s1</patern>``` определит url для доступу к описываему с помощью тега  \<action\> 
+
+В данном случае для
+
+```
+      <action type="query" >
+        <patern>^\/s1</patern>
+        <path>search1</path>
+    </action>
+```
+Url для вызова rest будет [host:port]/[webapp/rest/db/s1 так как regexp определенный внутри тега \<patern\>
+описан следующим образрм
+
+```
+<patern>^\/s1</patern>
+```   
+
+Для описания  параметров вызова rest метода описываему тегом \<action>\ предназначен элемент 
 
 
 
