@@ -1944,8 +1944,27 @@ public class JNDIConnectionManager implements ConnectionManager{
 }
 
 ```  
+
+###  Тег \<connection\>
    
 
+Тег \<connection\> служит для задания соединений с базой данных.
+
+Внутри этого тега можно задать несколько соединений
+
+В приведенном ниже примере задаются две строки oпределяющие соединения с базой данных.
+
+```
+<connection>
+        <pg>java:/comp/env/jdbc/fhir</pg>
+        <defualt>java:/comp/env/jdbc/wfh1</defualt>
+</connection>
+```
+
+Одна \<pg\>java:/comp/env/jdbc/fhir\</pg\> для PostgreSQL 
+Другая \<defualt>java:/comp/env/jdbc/wfh1\</defualt\> для Oracle
+
+Соединение внутри заданное внутри тега \</defualt\> считается соединением заданным по умолчанию.
 
 
 
