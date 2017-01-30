@@ -1870,6 +1870,28 @@ where id=?
               |
 ``` 
 
+Ниже приведен пример файла main.xml
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<page>
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/>
+    
+     <connection>
+        <pg>java:/comp/env/jdbc/fhir</pg>
+        <defualt>java:/comp/env/jdbc/wfh1</defualt>
+      </connection>
+
+      <location>file:///SQL/sql.xml</location>
+
+      <action type="query" >
+        <patern>^\/s1</patern>
+        <path>search1</path>
+    </action>
+</page>
+```
+Далее приводится описание элементов этого документа.
+
 
 
 
