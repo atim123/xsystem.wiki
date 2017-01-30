@@ -2036,13 +2036,68 @@ Url для вызова rest будет [host:port]/[webapp/rest/db/s1 так к
 <patern>^\/s1</patern>
 ```   
 
-Для описания  параметров вызова rest метода описываему тегом \<action>\ предназначен элемент 
+Для описания  параметров вызова rest метода описываему тегом \<action>\ предназначен элемент \<context\>
+
+Пример
+
+```
+  <action type="dml">
+        
+        <patern>^\/create1</patern>
+        <path>create1</path>
+        <context>
+            <fname>json/fname</fname> 
+            <mname>json/mname</mname>
+            <sname>json/sname</sname>
+            <gender>json/gender</gender>
+            <birthdate>json/birthdate</birthdate>
+            <organizationid>json/organizationid</organizationid>
+        </context>
+        
+    </action>
+```   
+
+SQL запрос соответствующий этому rest методу.
+```
+<create1>
+        <parameter type="string" name="fname"/>
+        <parameter type="string" name="mname" />
+        <parameter type="string" name="sname"/>
+        <parameter type="string" name="gender" />
+        <parameter type="string"  name="birthdate" />
+        <parameter type="string"  name="organizationid" />
+        <parameter type="string" name="id" value="PAGE.guid()"/>
+        <parameter out="true" type="string" name="id"/>
+        <sql>    
+         <![CDATA[
+            BEGIN
+             insert into ADMINISTRATIVE_PRACTITIONER
+             (fname,mname,sname,gender,birthdate,organizationid,id)
+             values 
+             (?,?,?,?,?,?,?) returning  id into ?;
+            END; 
+      
+        ]]>
+        </sql>
+      </create1>
+ ```
+Данный запрос содержит семь позиционных параметров. Шесть из них входные и один выходной (параметр id)
+
+Ниже приведено соответствие между содержимого секции \<context\> и позиционных параметров запроса
+(элементов  \<parameter\> заданных в описании sql запросов).
 
 
-
-
-
-  
+```
+<create1>
+   <parameter type="string" name="fname"/>   <---------------<fname>json/fname</fname>
+    <parameter type="string" name="mname" /> <---------------<mname>json/mname</mname>
+    <parameter type="string" name="sname"/> <-----------------<sname>json/sname</sname>
+    <parameter type="string" name="gender" /> <---------------<gender>json/gender</gender>
+    <parameter type="string"  name="birthdate" /> <------------<birthdate>json/birthdate</birthdate>
+    <parameter type="string"  name="organizationid" /> <-------<organizationid>json/organizationid</organizationid> 
+    <parameter type="string" name="id" value="PAGE.guid()"/>
+    <parameter out="true" type="string" name="id"/> 
+```  
 
 
 
