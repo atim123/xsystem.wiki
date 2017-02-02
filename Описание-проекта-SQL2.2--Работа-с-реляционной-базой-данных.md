@@ -2149,10 +2149,99 @@ groups":[значение первой группы, значение второ
     "id" <-------------- groups[2] значение второй группы
   }
 ```
+Пример вызова этого rest метода 
+
+```
+  [host:port]/[webapp]/rest/db/abc/someoid
+```
+Сформированный контекст позиционных параметров будет иметь следующий вид
+```
+{"observationtype":"abc",
+  "id":"someoid"
+}
+``` 
+
+### Элемент params
+
+Элемент params это параметры http запроса.
+
+Пример 
+
+```
+<action type="row" >
+        <patern>^\/checkpwd</patern>
+        <path>checkpwd</path>
+        <context>
+            <uname>params/uname</uname>
+            <pwd>params/pwd</pwd>
+        </context>
+</action>
+```
+
+Данный пример иллюстрируют вызов rest метода с параметрами в http запросе
+
+Пример вызова
+```
+  [host:port]/[webapp]/rest/db/checkpwd?uname=DACZ&pwd=15
+
+```
+
+Сформированный контекст позиционных параметров будет иметь следующий вид
+```
+{"uname":"DACZ",
+ "pwd":"15"
+}
+``` 
+
+### Элемент json 
+
+В теле http запроса может быть передан некоторый json.
+
+
+Пример описания rest метода
+
+```
+<action type="row" >
+        <patern>^\/checkpwd</patern>
+        <path>checkpwd</path>
+        <context>
+            <uname>json/username</uname>
+            <pwd>json/pasword</pwd>
+        </context>
+</action>
+```
+
+Пример вызова этого rest метода
+
+```
+URL -[host:port]/[webapp]/rest/db/checkpwd
+
+Тело запроса -  {"username":"DACZ",
+                 "pasword":"15"
+                }
+``` 
+
+Сформированный контекст позиционных параметров будет иметь следующий вид
+```
+{"uname":"DACZ",
+ "pwd":"15"
+}
+```
+
+### Элемент request
+
+Элемент request представляет собой java oбъект  реализующий интерфейс HttpServletRequest. http://docs.oracle.com/javaee/6/api/javax/servlet/http/HttpServletRequest.html
+
+
 
 
 
  
+
+ 
+
+
+  
 
 
 
