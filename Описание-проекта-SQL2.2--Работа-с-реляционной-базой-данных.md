@@ -2232,6 +2232,120 @@ URL -[host:port]/[webapp]/rest/db/checkpwd
 
 Элемент request представляет собой java oбъект  реализующий интерфейс HttpServletRequest. http://docs.oracle.com/javaee/6/api/javax/servlet/http/HttpServletRequest.html
 
+### Формат результата вызова rest метода
+
+Обычно rest метод возвращает результат формате json.  Существует правда поддержка для загрузки выгрузки файлов,
+но она будет описана позже.
+
+Структура возвращаемого json в случае успешного вызова будет такой 
+
+```
+{
+    "success": true,
+    "data":... возвращаемые данные
+}
+```
+
+Пример
+
+```
+   запрос -> rest http://localhost:8083/myapp/rest/db/patient/userinfo/get
+   
+   
+   ответ-> {
+             "success": true,
+             "data":
+              {
+               "id": "109337b1-1494-25fb-a903-1401d9f212ea",
+               "firstname": "Андрей",
+               "surname": "Тимофеев",
+               "patname": "Генрихович",
+               "gender": "M",
+               "birthdate": "1959",
+               "email": "aleksey.butin@list.ru",
+               "phone": "91519336913"
+            }
+    }
+
+
+``` 
+
+Структура возвращаемого json в случае ошибки будет такой
+
+```
+{
+    "success": false,
+    "error":"сообщение об ошибке"
+}
+```
+Пример
+
+```
+   запрос -> rest http://localhost:8083/myapp/rest/db/patient/userinfo/get
+
+   ответ-> {
+             "success": false,
+             "error": "org.postgresql.util.PSQLException: ERROR: column "abracadakkkk" does not exist  Позиция: 8"
+           }
+
+```
+
+### Важное замечание
+
+Выше говорилось о контексте позиционных параметров. На самом деле термин контекст позиционных параметров не совсем
+верен. Более правильный термин контекст вычисления позиционных параметров
+
+Приведенный ниже пример иллюстрирует это
+```
+PAGE.dml(con, xml,"updateorder", PAGE.params(
+                     "somestruct",PAGE.params("id","4567",
+                                             "firstname","ВАСЯ"
+                                             )
+     ));
+ ```
+ В контекст вычисления параметров запроса было передана структура данных.
+```
+  {
+    "somestruct":{
+                     "id","4567",
+                     "firstname","ВАСЯ"
+                 }
+  }
+
+```
+
+Описание ресурса sql запроса 
+      ```
+      <updateusers>
+         <parameter type="string" name='id' value="somestruct.id" />
+          <parameter type="string" name='firstname' value="somestruct.firstname"/>
+          <parameter type="string" name='id' value="somestruct.id"/> 
+            <sql>
+         <![CDATA[
+                 update some_users set
+                   id=?, <---------------------- "4567"
+                   firstname=? <---------------- "ВАСЯ"
+                 where id=? <------------------- "4567" 
+            </sql>
+          ]]>
+    </updateusers>
+    ```   
+Значение атрибута value представляет собой выражение на языке MVEL. Результат вычисления этого выражения в  
+контексте вычисления параметров запроса будет является значением позиционного параметра.
+
+Ниже приводится пример описания вызова rest метода, для данного sql запроса .
+
+```
+<action type="dml" >
+        <patern>^\/updateusers</patern>
+        <path>updateusers</path>
+        <context>
+            <somestruct>json</uname>
+        </context>
+</action>
+```
+  
+
 
 
 
