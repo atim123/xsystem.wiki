@@ -2477,7 +2477,30 @@ public interface Executer {
 | row                    |       PAGE.row                |   org.xsystem.sql2.http.actions.RowExecuter    |
 |                        |                               |                                                |
 | dml                    |       PAGE.dml                | org.xsystem.sql2.http.actions.DMLExecuter      |
-|                      |                                 |
+|                      |                                 |                                               |
+
+Классы SelectExecuter и RowExecuter унаследованы от класса DMLExecuter . В классе DMLExecuter определен 
+метод public void parse(Element element) . Классы SelectExecuter и RowExecuter наследует это метод.
+Ниже приводится реализация этого метода. 
+
+```
+public class DMLExecuter implements Executer {
+    protected String path=null;
+    
+    public void parse(Element element){
+       XMLUtil.elements(element).forEach(chldelement -> {
+           String attrName = chldelement.getLocalName();
+           switch (attrName) {
+               case "path": {
+                   path = XMLUtil.getContentText(chldelement);
+                   break;
+               }
+           }
+        });
+  ```
+ Метод parse  ответственен за разбор параметров которые могут быть определены внутри тега \<action\>
+ В данном случае тег \<path\> задает выражение 
+
 
 
 
