@@ -2499,7 +2499,49 @@ public class DMLExecuter implements Executer {
         });
   ```
  Метод parse  ответственен за разбор параметров которые могут быть определены внутри тега \<action\>
- В данном случае тег \<path\> задает выражение 
+ В данном случае тег \<path\> задает выражение ХPATH ,это выражение определяет описание sql запроса  
+ в хml документе заданным тегом \<location\>
+
+Пример 
+
+ХML содержащий описание rest методов
+ 
+ ```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<page>
+   
+    <location>file:///SQL/pages/testsql.xml</location>
+    
+    <action type="query" >
+        <patern>^\/list</patern>
+        <path>someselect</path> 
+    </action>
+ 
+</page>   
+
+  ```
+ 
+ХML содержащий описание sql запросов.
+
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    
+    <someselect>
+        <sql>
+            select * from  sometable
+        </sql>
+    </someselect>
+
+</root>
+  ```
+
+В приведенном примере выражение XPATH ( someselect ) определяет описание sql запроса.
+Это описание определяется тегом  \<someselect\>
+
+
+
 
 
 
