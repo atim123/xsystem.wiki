@@ -2545,6 +2545,39 @@ public class DMLExecuter implements Executer {
 
 Как говорилось выше - что бы реализовать rest метод нужно реализовать интерфейс Executer.
 
+В приведенном ниже примере реализовывается rest метод MyEcho. Данный метод занимается тем что  
+возвращает переданные ему параметры.
+
+Пример
+```
+package org.somepakage.actions;
+
+import java.util.Map;
+import org.w3c.dom.Element;
+import org.xsystem.sql2.http.Executer;
+
+public class MyEcho implements Executer{
+
+    @Override
+    public Object execute(Map params) throws RuntimeException {
+        return params;
+    }
+
+    @Override
+    public void parse(Element element) {
+    }
+    
+}
+
+```
+
+
+
+
+
+
+
+
 
 
 
