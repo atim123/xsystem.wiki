@@ -2549,6 +2549,8 @@ public class DMLExecuter implements Executer {
 возвращает переданные ему параметры.
 
 Пример
+java код
+
 ```
 package org.somepakage.actions;
 
@@ -2570,6 +2572,125 @@ public class MyEcho implements Executer{
 }
 
 ```
+
+ХML содержащий описание rest методов
+
+ ```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<page>
+   
+    
+    <executer name="MYECHO" class="org.somepakage.actions.MyEcho" />    
+
+    <action type="MYECHO" >
+        <patern>^\/list</patern>
+         <context>
+            <somestruct>json</uname>
+        </context>
+     </action>
+ 
+</page>   
+
+  ```
+Тег \<executer\> предназначен для регистрации класса реализующего rest метод.
+Атрибут name задает  значение атрибута type тега \<action\>
+Атрибут class задает имя java класса
+
+Для реализации интерфейса Executer может потребоваться к примеру соединение с базой данных или
+экземпляр хml документа содержащий описание sql запросов.
+Для этой цели существует интерфейс Enviroment (org.xsystem.sql2.http.Enviroment)  
+
+В момент исполнения метода execute (реализация rest метода) класса реализующего интерфейс Executer  
+создается экземпляр класса типа Enviroment. Его время жизни - исполнение метода execute.
+
+Пояснение
+
+```
+  public class PageServlet2 extends RestApiTemplate {
+     ...
+     static ThreadLocal<Enviroment> enviromentLocal = new ThreadLocal();
+```
+
+Ниже приведен код этого интерфейса 
+```
+public interface Enviroment {
+        
+    public static Enviroment getEnviroment(){
+       return PageServlet2.getEnviroment();
+    }
+    
+    
+    public HttpServletRequest getHttpRequest();
+    
+    public Connection getConnection();
+    
+    public Document  getDocument();
+    
+}
+```
+Пример использования
+```
+public interface Executer {
+       
+   ....
+   public static Object dml(String path, Map<String, Object> params) {
+      Enviroment env= Enviroment.getEnviroment();
+      Connection connection=env.getConnection();
+      Document document=env.getDocument();
+      Object ret=PAGE.dml(connection, document, path, params);
+      return ret;
+   }
+
+  ....
+
+```
+Пояснения к примеру   
+Enviroment env=Enviroment.getEnviroment() - получение экземпляра Enviroment  
+
+Connection connection=env.getConnection(); - получения соединения с базой данных (см описание тега \<connection>\)   
+
+Document document=env.getDocument(); - получение хml документа , описания sql запросов (см описание тега \<location\>) 
+
+
+Замечание тег \<action\>  может иметь aтрибут connection. Значение этого атрибута -имя соединения с базой данных.
+
+Пример  
+
+```
+<page>
+
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <pg>java:/comp/env/jdbc/fhir</pg>
+        <defualt>java:/comp/env/jdbc/wfh1</defualt>
+    </connection>
+    
+    <location>file:///SQL/pages/testsql.xml</location>
+    
+    <action type="query" connection="pg">
+        <patern>^\/listP</patern>
+        <path>someselect</path> 
+    </action>
+
+    <action type="query" >
+        <patern>^\/listO</patern>
+        <path>someselect</path> 
+    </action>
+  
+  ....
+ 
+```
+В момент выполнения rest .../listP будет использоваться соединение - java:/comp/env/jdbc/fhir .
+Атрибут  connection определен и имеет значение pg.
+
+
+В момент выполнения rest .../listO будет использоваться соединение - java:/comp/env/jdbc/wfh1 .
+Атрибут  connection не определен. Используется значение по умолчанию.  
+Это значение определено тегом \<defualt\> внутри описания соединений тег \<connection\> 
+  
+
+  
 
 
 
