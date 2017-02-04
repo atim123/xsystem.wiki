@@ -2681,16 +2681,64 @@ Document document=env.getDocument(); - получение хml документ�
   ....
  
 ```
-В момент выполнения rest .../listP будет использоваться соединение - java:/comp/env/jdbc/fhir .
+В момент выполнения rest .../listP будет использоваться соединение - java:/comp/env/jdbc/fhir .  
 Атрибут  connection определен и имеет значение pg.
 
 
-В момент выполнения rest .../listO будет использоваться соединение - java:/comp/env/jdbc/wfh1 .
-Атрибут  connection не определен. Используется значение по умолчанию.  
-Это значение определено тегом \<defualt\> внутри описания соединений тег \<connection\> 
-  
+В момент выполнения rest .../listO будет использоваться соединение - java:/comp/env/jdbc/wfh1 .  
+Атрибут  connection не определен. Используется значение по умолчанию.    
+Это значение определено тегом \<defualt\> внутри описания соединений тег \<connection\>  
 
-  
+
+###  Атрибут eventListener
+
+При определение соединения с базой данных можно определить события которые будут срабатывать  
+после получения соединения и перед закрытием соединения.
+
+ Пример  
+
+```
+<page>
+
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <defualt eventListener="org.somepackage.ConnectionEventListener">java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+
+  ...
+
+```
+
+При определение соединения \<defualt\> атрибут eventListener определяет события которые будут срабатывать  
+после получения соединения и перед закрытием соединения. Значением этого атрибута является имя java класса
+Этот класс должен являться реализацией одного или обоих интерфейсов: AfterCreateConnectionEventListener, BeforeCloseConnectionEventListener    
+
+Ниже приводится описание этих интерфейсов
+
+AfterCreateConnectionEventListener
+
+```  
+package org.xsystem.sql2.http;
+
+import java.sql.Connection;
+
+public interface AfterCreateConnectionEventListener {
+    public void onCreateConnection(Connection  connection);
+}
+``` 
+
+BeforeCloseConnectionEventListener
+
+``` 
+package org.xsystem.sql2.http;
+
+import java.sql.Connection;
+
+public interface BeforeCloseConnectionEventListener {
+    public void onCloseConnection(Connection  connection);
+}
+
+```  
 
 
 
