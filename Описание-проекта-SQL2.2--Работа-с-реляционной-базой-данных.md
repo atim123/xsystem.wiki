@@ -3025,8 +3025,286 @@ SQL запрос
 Тег \<file\> определяет что в качестве ответа rest метода будет передан не json а FILE.
 
 Атрибут тега \<file\> download="false" задает что файл будет отображаться непосредственно  
-на странице в режиме пред просмотра. 
+на странице в режиме пред просмотра. Элемент preview="params/thumb" позволяет в качестве параметра  
+запроса передать размер изображения. По умолчанию 200 на 200 px.
 
+Атрибут тега \<file\> download="true" задает что файл будет будет показан с помощью программы 
+предназначенной для просмотра файлов. Например word или excel.
+
+```
+
+<file download="false" preview="params/thumb" >  select 
+   <contenttype>contenttype</contenttype>  <------  A.mimetype as "contenttype", 
+   <content>content</content>  <------------------  A.content as "content"
+   <format>format</format> <----------------------  A.ext as "format",
+   <filename>filename</filename> <----------------  A.filename as "filename"
+</file>                                           from rfhir.v_patient_files A
+```
+
+
+###  Поддержка JMX.
+
+Цитата из  Википедии https://ru.wikipedia.org/wiki/Java_Management_Extensions
+Управленческие расширения Java (англ.  Java Management Extensions, JMX) — технология Java, предназначенная для контроля и управления приложениями, системными объектами, устройствами (например, принтерами) и компьютерными сетями
+
+С помощью данной технологии можно построить горизонтальные связи между веб-приложениями исполняющимся внутри одного  
+сервера приложений.
+
+Пример использования для сервера приложений Tomcat
+
+```
+  |
+  +---bin
+  |
+  +---webapps---+
+  |             |
+                +---bpmnconsole    <.. вызывы методов Bpm2MachineMBean
+                |                    . 
+                +--bpmn2holder .......  public class Bpm2MachineMBean extends StandardMBean 
+                |                    . 
+                |                    .
+                +-- someowerapp    <.. вызывы методов Bpm2MachineMBean
+```
+
+ В приложение bpmn2holder определен StandardMBean Bpm2MachineMBean.
+ Это bean определяет микро сервис предназначенный для управления бизнес процессами.
+ 
+ Ниже приводитится приводится описание интерфейса этого сервиса.
+
+```
+
+package org.xsystem.bpm2machine;
+
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.Collections;
+import java.util.Map;
+
+public interface BPManager {
+
+    public static final String constObjectName = "org.xsystem.bpm2machineservice:type=BPManager";
+
+    public String startProcess(String processDefId, Map<String, Object> contex);
+
+    public Map getProcessContext(String contextProcessInstance);
+
+    public void setProcessContext(String contextProcessInstance, Map context);
+
+    public void setProcessContextByTaskId(String taskid, Map context);
+
+    public void stopProcess(String procId);
+
+    void pushTimer(String timerId);
+
+    public Map takeTask(String taskId);
+
+    public void compliteUserTask(String taskId, Map<String, Object> contex);
+
+    public String deployDefinitions(InputStream is);
+
+    public void unDeployDefinitions(String key);
+
+    public void takeDefinitions(String key, OutputStream os);
+
+    public Boolean timerStart();
+
+    public Boolean timerStop();
+
+    public Boolean isTimerWorking();
+
+    public static class TaskNotFound extends RuntimeException {
+               
+        public TaskNotFound(String message) {
+            super(message);
+        }
+    }
+}
+
+
+```
+
+Веб приложение bpmn2holder ничего не делает. Оно только регистрирует микро сервис Bpm2MachineMBean  
+Ниже приведен web.xml этого приложения
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+    <display-name>bpmn2holder</display-name>
+     <listener>
+        <description>ServletContextListener</description>
+        <listener-class>org.xsystem.bpm2machineservice.WebServiceHolder</listener-class>
+    </listener>    
+
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>
+
+```
+Слушатель (listener) org.xsystem.bpm2machineservice.WebServiceHolder ответственен за регистрацию Bpm2MachineMBean
+ 
+Ниже приведен код этого слушателя
+
+```
+  public class WebServiceHolder implements ServletContextListener{
+    Bpm2MachineMBean bmnsMean=null;
+    
+    @Override
+    public void contextInitialized(ServletContextEvent sce) {
+        try {
+            MBeanServer mbs = ManagementFactory.getPlatformMBeanServer();
+            ObjectName nameExec = MBeanUtil.createObjectName(Bpm2MachineService.constObjectName);
+            bmnsMean=new Bpm2MachineMBean(new Bpm2MachineService());
+            bmnsMean.timerStart();
+            MBeanUtil.registerMBean(mbs,bmnsMean, nameExec, true);
+        } catch (NotCompliantMBeanException ex) {
+            System.out.println(ex);
+            throw new Error(ex);
+        }
+        
+        System.out.println("Bpm2MachineMBean-I am starting");
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent sce) {
+      MBeanServer mbs = ManagementFactory.getPlatformMBeanServer();
+      ObjectName nameExec = MBeanUtil.createObjectName(Bpm2MachineService.constObjectName);
+      bmnsMean.timerStop();
+      MBeanUtil.unregisterMBean(mbs, nameExec);
+      System.out.println("Bpm2MachineMBean-I am stoping");
+    }
+    
+}
+  
+
+```
+
+Приложение bpmnconsole будет обращается к методам микро сервиса Bpm2MachineMBean
+org.xsystem.bpm2machineservice:type=BPManager - его объектная ссылка.
+Хотя существует прокси для вызова методов микро сервиса Bpm2MachineMBean. Но в принципе  
+можно обойтись без него.
+
+Фрагмент этого прокси
+
+```
+
+public class BPManagerFactory {
+
+    public static BPManager create() {
+        return new BPManagerClient();
+    }
+
+    static class BPManagerClient implements BPManager {
+
+        ObjectName name;
+
+        BPManagerClient() {
+            name = MBeanUtil.createObjectName(BPManager.constObjectName);
+        }
+
+        MBeanServer getPlatformMBeanServer() {
+            MBeanServer mbs = ManagementFactory.getPlatformMBeanServer();
+            return mbs;
+        }
+
+        @Override
+        public String startProcess(String processDefId, Map<String, Object> context) {
+            MBeanServer mbs = getPlatformMBeanServer();
+            try {
+                String ret = (String) mbs.invoke(name,
+                        "startProcess",
+                        new Object[]{processDefId, context},
+                        new String[]{
+                            String.class.getName(),
+                            Map.class.getName()
+                        });
+                return ret;
+            } catch (InstanceNotFoundException | MBeanException | ReflectionException ex) {
+                throw new Error(ex);
+            }
+        }
+ ....
+ ...
+
+```
+
+Приложения bpmnconsole, bpmn2holder,someowerapp использует свои собственные класслоадеры. 
+Можно сказать что каждое приложение исполняется в своем адресном пространстве. 
+Приложения bpmnconsole и someowerapp использует единственный экземпляр микро сервиса Bpm2MachineMBean.
+
+Этого эффекта можно было бы достичь оформив Bpm2MachineService (непосредственно реализация сервиса)  
+как Singleton или JNDI ресурс. НО в этом случае необходимо было бы и реализацию сервиса и все библиотеки
+от которых она зависит положить в системную директорию tomcat lib. Это не очень хорошая мысль.
+Использовать OSGI ? Но тогда технология стала бы чуть боле тяжеловесной. Ждать появления 
+модульности java 9 ? C помощью использования в качестве решения JMX получилась модульность.
+
+
+В описание rest методов можно использовать технику вызова MBean
+
+###  Тег \<objectname\>
+
+Тег \<objectname\> предназначен для определения объектной ссылки
+
+Пример  
+```
+<page>
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <defualt>java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+    
+    
+    <objectname name="BPManager">org.xsystem.bpm2machineservice:type=BPManager</objectname>
+```
+
+Класс MBeanInfoExecuter определен в пакете org.xsystem.sql2.http.actions. Он являться встроенным.
+С помощью него можно из rest метода вызвать метод  MBean .
+
+Пример
+
+```
+<page>
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <defualt>java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+    
+    
+    <objectname name="BPManager">org.xsystem.bpm2machineservice:type=BPManager</objectname>
+
+    <action type="mbeaninvoke" name="BPManager" operation="startProcess">    
+        <patern>start/(.+)$</patern>
+        <context>
+            <processDefId>groups[1]</processDefId>
+            <context>json</context>
+        </context>
+   </action> 
+```
+
+Приведенный выше пример иллюстрирует это. 
+Вызываем rest ..../start/MYBP. Происходит вызов метода MBean startProcess.
+
+Атрибут type - реализация интерфейса Executer в данном случае MBeanInfoExecuter
+
+Атрибут name  имя объектной ссылки заданное атрибутом name тега \<objectname\> 
+ 
+Атрибут operation имя вызываемого метода MBean. 
+  
+
+
+
+
+
+
+
+ 
+
+ 
 
 
 
