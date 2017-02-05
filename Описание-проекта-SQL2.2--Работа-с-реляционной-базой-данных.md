@@ -2777,7 +2777,7 @@ XML документ описывающий вызовы rest методов.
 
     <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
     <connection>
-       <defualt eventListener="org.xsystem.coremnp.shiro.ConnectionEventListener">java:/comp/env/jdbc/rfhir</defualt>
+       <defualt>java:/comp/env/jdbc/rfhir</defualt>
     </connection>
     
     
@@ -2812,9 +2812,43 @@ public class TestActionEvent implements ActionEventListener{
 
 ```
  
-Теги \<before name="MyEvent"/\>  \<after name="MyEvent"/\> определяют что будет исполнятся метод   
-onEvent , определенный в классе TestActionEvent,  до (before) и после (after) исполнения rest метода. 
+Теги \<before name="MyEvent"/\>  \<after name="MyEvent"/\> 
+определяют что будет исполнятся метод onEvent. 
+Этот метод определен в классе TestActionEvent,  до (before) и после (after) исполнения rest метода. 
 
+
+###  Тег  \<errorhandler\>
+
+Тег  \<errorhandler\> позволяет описать свой обработчик ошибок.
+
+Пример 
+
+```
+<page>
+
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <defualt">java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+    
+    <errorhandler>org.xsystem.MNPErrorHandler</errorhandler>
+```
+
+Телом тега  \<errorhandler\> служит имя java класса. Этот класс должен реализовывать  
+интерфейс ErrorHandler.
+
+Ниже приведено описание этого интерфейса. 
+
+```   
+package org.xsystem.sql2.http;
+
+public interface ErrorHandler {
+    public Object handler(Throwable e);
+}
+
+
+
+```
 
  
 
