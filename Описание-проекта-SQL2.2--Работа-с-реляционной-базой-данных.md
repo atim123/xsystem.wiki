@@ -2896,6 +2896,138 @@ public interface ErrorHandler {
                                                             
 ``` 
 
+###  Поддержка загрузки выгрузки файлов. 
+
+Пример иллюстрирующий загрузку файлов.
+
+SQL запрос
+
+
+```
+
+<file>
+        <upload>
+            <parameter type="string"  name="filename" />
+            <parameter type="string"  name="contenttype" />
+            <parameter type="string"  name="format" />
+            <parameter type="BIGINT"  name="size" />
+            <parameter type="LONGVARBINARY"  name="content" />
+            <parameter type="string"  name="description" />
+            <sql>
+                insert into rfhir.v_patient_files
+                (filename,
+                mimetype,
+                ext,
+                size,
+                content,
+                description,
+                patientid
+                )
+                values (
+                ?,
+                ?,
+                ?,
+                ?,
+                ?,
+                ?,
+                rfhir.curentuserid()
+                )
+            </sql>
+        </upload>
+......
+```
+
+Описание rest метода
+
+```
+<action type="dml"> 
+        <patern>file/create</patern>
+        <path>file/upload</path>
+        <context form="true">
+            <description>params/description</description>
+            <contenttype>params/file/contentType</contenttype>
+            <format>params/file/fileType</format>
+            <size>params/file/size</size>
+            <filename>params/file/fileName</filename>
+            <content>params/file/data</content>
+         </context> 
+    </action>
+```
+
+Атрибут form="true" тега \<context\>  
+Определяет что данные будут передаваться POST запросом с помощью веб-формы.  
+Так как будет передаваться файл форма должна иметь атрибут enctype="multipart/form-data"  
+В приведенном выше примере предполагается что передаваемый файл на форме будет определен
+примерно так 
+
+```
+   <form enctype="multipart/form-data" action="/file/create" method="post">
+   ....
+     Send this file: <input name="file" type="file">
+   ....
+   </form>
+```
+
+В контекст вычисления позиционных параметров в элементе file будет содержатся структура данных FileTransfer.
+Описание этой структуры находится в классе org.xsystem.utils.FileTransfer.
+
+```
+<contenttype>params/file/contentType</contenttype> <-- FileTransfer.getContentType() mime type
+<format>params/file/fileType</format>   <-- FileTransfer.getFileType() расширение файла
+<size>params/file/size</size>           <-- FileTransfer.getSize() размер файла
+<filename>params/file/fileName</filename> <-- FileTransfer.getFileName() имя файла
+<content>params/file/data</content> <---- FileTransfer.getData() содержимое файла
+
+
+```
+
+Пример иллюстрирующий выгрузку файлов.
+
+SQL запрос
+
+
+```
+<file>
+           <get>
+            <parameter type="string" name="id" />
+                           
+            <sql>
+        <![CDATA[
+           select 
+              A.filename as "filename",
+              A.mimetype as "contenttype",
+              A.ext as "format",
+              A.content as "content"
+           from rfhir.v_patient_files A
+           where A.ID=?
+        ]]>
+            </sql>
+        </get>
+
+```  
+
+Описание rest метода
+ 
+<action type="row"> 
+        <patern>file/preview\/(.+)</patern>
+        <path>file/get</path>
+        <context>
+            <id>groups[1]</id>
+        </context> 
+        <file download="false" preview="params/thumb" > 
+            <contenttype>contenttype</contenttype> 
+            <content>content</content> 
+            <format>format</format>
+            <filename>filename</filename>
+        </file>          
+ </action>
+
+Тег \<file\> определяет что в качестве ответа rest метода будет передан не json а FILE.
+
+Атрибут тега \<file\> download="false" задает что файл будет отображаться непосредственно  
+на странице в режиме пред просмотра. 
+
+
 
 
  
