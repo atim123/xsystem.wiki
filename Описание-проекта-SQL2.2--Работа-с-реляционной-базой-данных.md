@@ -2850,7 +2850,53 @@ public interface ErrorHandler {
 
 ```
 
- 
+###  Тег  \<include\>
+
+Тег  \<include\> позволяет разбить файл описания rest методов на несколько файлов.
+
+Пример
+
+Файл main.xml
+```
+<page>
+
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+        <defualt>java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+    
+    <include href="file:///SQL/pages/glossary/glossarypage.xml" /> 
+    <include href="file:///SQL/pages/testpage.xml" />
+    
+</page>   
+
+``` 
+
+Значение атрибута href является ссылка на файл содержащий описание rest методов.
+
+Пример файловой структуры.
+
+```
+ webapp +
+        +SQL--+
+        |     |
+        |     +--main.xml
+              |
+              +--pages--+
+                        |
+                        +---testpage.xml
+                        |
+                        +---testsql.xml
+                        |
+                        +--glossary--+ 
+                                     |
+                                     +---glossarypage.xml
+                                     |
+                                     +---glossarsql.xml
+                                                            
+``` 
+
+
 
  
 
