@@ -2738,18 +2738,82 @@ public interface BeforeCloseConnectionEventListener {
     public void onCloseConnection(Connection  connection);
 }
 
+```   
+
+###  Тег  \<event\>
+
+С помощью тега \<event\> можно определить события , которые будут срабатывать до и после вызова rest метода.
+
+Пример
+
+```
+<page>
+
+  <event name="SimpleCompliteTaskEvent" class="org.xsystem.some.CompliteTaskEventListener"/>
+
+```
+
+Атрибут class задает имя java класса. Этот класс должен реализовывать интерфейс ActionEventListener.  
+Ниже приведено описание этого интерфейса. 
+
+```   
+package org.xsystem.sql2.http;
+
+public interface ActionEventListener {
+     public void onEvent(Object context);
+}
+
+
+```
+
+Атрибут name нужен для регистрации этого класса. 
+
+
+Пример
+
+XML документ описывающий вызовы rest методов.
+```
+<page>
+
+    <connectionmanager class="org.xsystem.sql2.http.impl.JNDIConnectionManager"/> 
+    <connection>
+       <defualt eventListener="org.xsystem.coremnp.shiro.ConnectionEventListener">java:/comp/env/jdbc/rfhir</defualt>
+    </connection>
+    
+    
+    <event name="MyEvent" class="org.xsystem.TestActionEvent" />   
+
+    <action type="row" >
+        <patern>^\/checkpwd</patern>
+        <path>checkpwd</path>
+        <before name="MyEvent"/>
+        <after name="MyEvent"/>
+        <context>
+            <uname>params/uname</uname>
+            <pwd>params/pwd</pwd>
+        </context>
+    </action>
+
+</page>
 ```  
 
+Реализация  интерфейса ActionEventListener
+
+```
+public class TestActionEvent implements ActionEventListener{
+
+    @Override
+    public void onEvent(Object context) {
+        System.out.println(context);
+    }
+    
+}
 
 
-
-
-
-
-
-
-
-
+```
+ 
+Теги \<before name="MyEvent"/\>  \<after name="MyEvent"/\> определяют что будет исполнятся метод   
+onEvent , определенный в классе TestActionEvent,  до (before) и после (after) исполнения rest метода. 
 
 
  
