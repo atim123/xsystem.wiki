@@ -3294,6 +3294,123 @@ public class BPManagerFactory {
 Атрибут name  имя объектной ссылки заданное атрибутом name тега \<objectname\> 
  
 Атрибут operation имя вызываемого метода MBean. 
+
+
+### Имитация распределенной транзакции
+
+Появились микро сервисы. Появилась необходимость в мониторе транзакций.
+К примеру Bitronix https://github.com/bitronix/. Поддержка распределенных транзакций  
+пока не реализована.
+
+В 75% процентов случаем  MBean могут работать с разными схемами одной и той же базы.
+
+Существует пакет system 
+pom.хml этого пакета
+
+```
+ <?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.xsystem</groupId>
+        <artifactId>frameworks</artifactId>
+        <version>7.0</version>
+    </parent>
+    <artifactId>system</artifactId>
+    <packaging>jar</packaging>
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
+</project>  
+
+```
+
+Этот пакет не имеет никаких зависимостей.
+Он содержит один единственный класс JDBCTransationManager2
+
+Ниже приводится сигнатура методов этого класса
+
+
+```
+package org.xsystem.system.sql;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.function.Supplier;
+
+public class JDBCTransationManager2 {
+    
+    public JDBCTransationManager2(Supplier<Connection> transactionFactory) {
+ 
+    }
+  
+
+    public void close() {
+ 
+    public void begin() {
+    }
+    
+    public static boolean isConnection(){
+        
+    }
+    
+    public static Connection getConnection(){
+       
+    }
+    
+    
+    public void commit(){
+        
+    }
+    
+    public void rollback() {
+       
+    }
+}
+
+
+```
+
+Для того что бы разные приложения использовали один и тот же экземпляр этого класса jar файл system.jar  
+надо поместить в директорию tomcat lib.
+
+```
+  |
+  +---bin
+  |
+  +---webapps
+  |  
+  +---lib---+
+            | 
+            +---ojdbc7.jar
+            |
+            +---postgresql-9.4.1208.jar
+            |
+            +---system.jar Имитация распределенной транзакции
+```
+Все остальные приложения должны определять зависимость в своих pom.xml
+следующим образом
+           
+```
+<dependency>
+            <groupId>org.xsystem</groupId>
+            <artifactId>system</artifactId>
+            <version>G7.0</version>
+            <scope>provided</scope>
+</dependency>
+
+```
+
+
+
+
+
+
+
+
+
+
   
 
 
