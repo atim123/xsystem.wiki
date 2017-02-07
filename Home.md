@@ -1,7 +1,7 @@
 
 The project group consists of   
 
-1 Work with relational databases   
+1 [Work with relational databases] (https://github.com/atim123/xsystem/wiki/Project-description-SQL-2.2-Working-with-a-relational-database)  
 2 the Implementation machine execution business process BPMN 2.0   
 3 Creating the graphical programming system on the basis of BPMN 2.0  
 
