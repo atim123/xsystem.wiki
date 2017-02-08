@@ -43,3 +43,20 @@ This servlet is implemented in the package org.xsystem.sql2.http. With it implem
 The  class 'PAGE' allows you to run SQL queries inside java code. SQL query is described as an external resource inside some XML  
 
 this example of a fragment of the description sql query
+
+```
+  <createtask>
+        <parameter type="string" name="process"/>
+        <parameter type="string" name="token"/>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="formkey"/>
+        <parameter type="string" name="id" value="PAGE.guid()"/>
+        <sql>
+            insert into bpmn2.v_task(process,token,name,formkey,id)
+            values  (?,?,?,?,?)  
+            returning  id as id
+        </sql>
+            
+    </createtask>
+  ```
+
