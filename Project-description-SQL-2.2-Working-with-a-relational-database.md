@@ -36,4 +36,8 @@ The project consists of two main parts.
 this class is implemented in the package org.xsystem.sql2.page  
 With this class you can execute native SQL queries.  
 * Part 2 servlet - PageServlet2.  
-This servlet is implemented in the package org.xsystem.sql2.http. With it implemented rest methods for working with the database
+This servlet is implemented in the package org.xsystem.sql2.http. With it implemented rest methods for working with the database.
+
+#  The class 'PAGE' description.  
+
+The  class 'PAGE' allows you to run SQL queries inside java code. SQL query is described as an external resource inside some XML  
