@@ -60,3 +60,5 @@ this example of a fragment of the description sql query
     </createtask>
   ```
 
+* The  tag '\<createtsk\>' allows to define  SQL query  
+
