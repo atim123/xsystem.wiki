@@ -27,3 +27,13 @@ https://github.com/atim123/xsystem/wiki
    org.postgresql - jdbc database driver postgresql  https://jdbc.postgresql.org/
 
    com.oracle     - jdbc database driver oracle http://www.oracle.com/technetwork/database/features/jdbc/jdbc-drivers-12c-download-1958347.html (this driver is installed manually ) 
+
+
+# Project description
+
+The project consists of two main parts.  
+* 1 part class - PAGE .   
+this class is implemented in the package org.xsystem.sql2.page  
+With this class you can execute native SQL queries.  
+* Part 2 servlet - PageServlet2.  
+This servlet is implemented in the package org.xsystem.sql2.http. With it implemented rest methods for working with the database
