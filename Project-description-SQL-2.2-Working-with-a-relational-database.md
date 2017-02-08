@@ -41,3 +41,5 @@ This servlet is implemented in the package org.xsystem.sql2.http. With it implem
 #  The class 'PAGE' description.  
 
 The  class 'PAGE' allows you to run SQL queries inside java code. SQL query is described as an external resource inside some XML  
+
+this example of a fragment of the description sql query
