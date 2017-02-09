@@ -155,7 +155,92 @@ In each method have 'params'. This is parameters of  sql query
      "name":"BLABLA",
      "formkey":"/some/url/form"
     } 
+  ```  
+
+* Method dml   
+   This method is used for such queries like 'insert' 'update' or 'delete'.
+    
   ```
+   public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params)
+  ```
+  * The first parameter is 'connection'  the connection to the database   
+  * The second parameter is the 'xml' XML document    
+  * The third parameter 'path' this is Xpath expression. This expression define sql query in the this XML document.   
+  * The fourth 'parameter' this is parameters to the sql query  
+
+
+ Возвращаемое значение имеет тип Object. Оно зависит от того что возвращает sql запрос.   
+ Это может быть   
+     * Число  (количество удаленных или модифицированных или созданных записей)
+     * Map\<String,Object\> Структра данных (запись)
+     * List\<Map\<String,Object\>\> Список структур данных (список записей)
+   
+  Ниже приведены примеры использования:  
+  * Пример 1  
+
+  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <updateorder>
+            <parameter type="string" name="status"/>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                update someosticorders set
+                status=?
+                where orderer=?
+            </sql>    
+        </updateorder>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     PAGE.dml(con, xml,"updateorder", PAGE.params("status","someStatus","orderer","4567"));
+```
+
+В данном случае sql запрос в принципе не возвращает ничего кроме количества измененных строк. И соответственно не используется. 
+
+  * Пример 2
+  
+    ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <updateorder>
+            <parameter type="string" name="status"/>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                update someosticorders set
+                status=?
+                where orderer=?
+                returning  orderer as orderid
+            </sql>    
+        </updateorder>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params("orderer","4567","status","someStatus"));
+```
+ В данном случае sql запрос вернет следующую структуру данных
+
+```
+   {
+     "orderid":"4567"
+   }
+
+``` 
+  Следует отметить PAGE.params("orderer","4567","status","someStatus") порядок параметров запроса произвольный   
+
+
+
 
 
   
