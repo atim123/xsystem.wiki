@@ -64,7 +64,7 @@ this example of a fragment of the description sql query
 * The parameter tag defines parameters of the request 
 * The sql tag specifies the SQL query   
 
-Below is an example fragment of the description   
+Below is an example fragment of usage     
 
 ```
    ....
