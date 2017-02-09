@@ -93,6 +93,30 @@ The below is a definition of method ‘dml’ class  ‘PAGE’
 * The parameter 'xml' XML document which contains a description of the request.  
 
 * The path parameter is an expression of XPATH. This expression allows to define a query in XML document.
-  In this case the  expression XPATH is 'createtask'
+  In this case the  expression XPATH is 'createtask'  
+
+ **Methods of the PAGE class**
+```
+public class PAGE {
+  public static Map<String, Object> params(Object... args)
+ 
+  public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params)
+    
+  public static Map<String, Object> row(Connection connection, Document xml, String path, Map<String, Object> params)
+  
+  public static Object rowValue(Connection connection, Document xml, String path, Map<String, Object> params, String rowName)  
+
+  public static Stream<Map<String, Object>> stream(Connection connection, Document xml, String path,Long skip, Integer total, Map<String, Object> params)
+
+  public static Stream<Map<String, Object>> stream(Connection connection, Document xml, String path, Map<String, Object> params) 
+     
+  public static List<Map<String, Object>> list(Connection connection, Document xml, String path,Long skip, Integer total, Map<String, Object> params) 
+
+  public static List<Map<String, Object>> list(Connection connection, Document xml, String path, Map<String, Object> params) 
+    
+     }
+
+```
+
   
 
