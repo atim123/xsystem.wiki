@@ -62,7 +62,9 @@ this example of a fragment of the description sql query
 
 * The  tag '\<createtsk\>' allows to define  SQL query 
 * The parameter tag defines parameters of the request 
-* The sql tag specifies the SQL query 
+* The sql tag specifies the SQL query   
+
+Below is an example fragment of the description 
 
   
 
