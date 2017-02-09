@@ -118,5 +118,11 @@ public class PAGE {
 
 ```
 
+Description all methods have almost the same structure. All methods of the class is  static.  
+The first parameter 'connection' database connection.  
+The second parameter 'xml' - XML document.  
+The third parameter is 'path' is an expression of XPAH. This expression define query in XML document.  
+In each method have 'params'. This is parameters of  sql query
+
   
 
