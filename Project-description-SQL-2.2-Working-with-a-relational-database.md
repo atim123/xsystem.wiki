@@ -95,6 +95,41 @@ The below is a definition of method ‘dml’ class  ‘PAGE’
 * The path parameter is an expression of XPATH. This expression allows to define a query in XML document.
   In this case the  expression XPATH is 'createtask'  
 
+### Описание методов класса  
+
+* Метод params
+  Имеет следующую сигнатуру  
+
+  ```
+   public static Map<String, Object> params(Object... args)
+  ```
+  Данный метод вспомогательный он позволяет сформировать Маp параметров для sql запроса  
+  
+  Пример
+  ```
+     String processId ="someID";
+     String tokenId= "someTokenId";
+     String name="BLABLA";     
+     String formKey="/some/url/form"
+
+     Map<String,Object> params =  PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+  ```
+
+  В результате исполнения params будет содержать следующую структуру данных. 
+  ```
+    {"process":"someID",
+     "token":"someTokenId",
+     "name":"BLABLA",
+     "formkey":"/some/url/form"
+    } 
+  ```
+
+
  **Methods of the PAGE class**
 ```
 public class PAGE {
