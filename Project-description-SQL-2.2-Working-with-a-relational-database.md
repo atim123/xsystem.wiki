@@ -95,39 +95,6 @@ The below is a definition of method ‘dml’ class  ‘PAGE’
 * The path parameter is an expression of XPATH. This expression allows to define a query in XML document.
   In this case the  expression XPATH is 'createtask'  
 
-### Описание методов класса  
-
-* Метод params
-  Имеет следующую сигнатуру  
-
-  ```
-   public static Map<String, Object> params(Object... args)
-  ```
-  Данный метод вспомогательный он позволяет сформировать Маp параметров для sql запроса  
-  
-  Пример
-  ```
-     String processId ="someID";
-     String tokenId= "someTokenId";
-     String name="BLABLA";     
-     String formKey="/some/url/form"
-
-     Map<String,Object> params =  PAGE.params(
-                "process", processId,
-                "token", tokenId,
-                "name", name,
-                "formkey", formKey
-        ));
-  ```
-
-  В результате исполнения params будет содержать следующую структуру данных. 
-  ```
-    {"process":"someID",
-     "token":"someTokenId",
-     "name":"BLABLA",
-     "formkey":"/some/url/form"
-    } 
-  ```
 
 
  **Methods of the PAGE class**
@@ -158,6 +125,38 @@ The first parameter 'connection' database connection.
 The second parameter 'xml' - XML document.  
 The third parameter is 'path' is an expression of XPAH. This expression define query in XML document.  
 In each method have 'params'. This is parameters of  sql query
+
+* Method 'params'
+
+  ```
+   public static Map<String, Object> params(Object... args)
+  ```
+  This helper method, it allows you to create parameters for the sql query as java Map  
+  
+  Example
+  ```
+     String processId ="someID";
+     String tokenId= "someTokenId";
+     String name="BLABLA";     
+     String formKey="/some/url/form"
+
+     Map<String,Object> params =  PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+  ```
+
+  As a result of execution of the method 'params' will get the following. 
+  ```
+    {"process":"someID",
+     "token":"someTokenId",
+     "name":"BLABLA",
+     "formkey":"/some/url/form"
+    } 
+  ```
+
 
   
 
