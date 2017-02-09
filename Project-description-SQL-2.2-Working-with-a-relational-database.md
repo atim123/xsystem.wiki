@@ -80,8 +80,19 @@ Below is an example fragment of usage
                 "formkey", formKey
         ));
    ....
-  ```
+  ```  
 
+The below is a definition of method ‘dml’ class  ‘PAGE’  
 
+ ```
+   public static Object dml(Connection connection, Document xml, String path, Map<String, Object> params) 
+ ```
+
+* The parameter 'connection'  the connection to the database    
+  
+* The parameter 'xml' XML document which contains a description of the request.  
+
+* The path parameter is an expression of XPATH. This expression allows to define a query in XML document.
+  In this case the  expression XPATH is 'createtask'
   
 
