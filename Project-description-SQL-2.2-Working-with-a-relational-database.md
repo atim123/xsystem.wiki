@@ -64,7 +64,24 @@ this example of a fragment of the description sql query
 * The parameter tag defines parameters of the request 
 * The sql tag specifies the SQL query   
 
-Below is an example fragment of the description 
+Below is an example fragment of the description   
+
+```
+   ....
+   import org.xsystem.sql2.page.PAGE
+   ....
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret = (Map)PAGE.dml(con, xml,"createtask", PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+   ....
+  ```
+
 
   
 
