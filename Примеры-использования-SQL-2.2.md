@@ -5,7 +5,8 @@
 Приведенный пример демонстрирует реальное применение данной технологии. 
 [Ссылка на rest методы] (https://github.com/atim123/xsystem/tree/master/frameworks/frameworkdemo/demosql2.2/sqlnotworkingdemo/src/main/webapp/SQL) разработанных с помощью этого прототипа
 
-
+## pagedemo - Примеры иллюстрирующие использование класса PAGE
+ 
 
 
  
