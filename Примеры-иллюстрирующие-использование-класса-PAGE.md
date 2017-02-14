@@ -34,3 +34,27 @@ Sql запросы
 
 [java код исполняющий запросы](https://github.com/atim123/xsystem/blob/master/frameworks/frameworkdemo/demosql2.2/pagedemo/src/main/java/org/xsystem/pagedemo/Step2.java)
 
+
+### Step2
+
+Sql запросы
+
+``
+ 
+    delete from sql2demo.persons
+
+    insert into sql2demo.persons
+            (firstname,surname,patname,email,phone)
+            values
+            (?,?,?,?,?)
+            returning  id as id
+
+    select * from sql2demo.persons
+
+``
+
+[XML ресурс описывающий запросы] (https://github.com/atim123/xsystem/blob/master/frameworks/frameworkdemo/demosql2.2/pagedemo/src/main/resources/step3.xml)
+
+[java код исполняющий запросы](https://github.com/atim123/xsystem/blob/master/frameworks/frameworkdemo/demosql2.2/pagedemo/src/main/java/org/xsystem/pagedemo/Step3.java)
+
+
