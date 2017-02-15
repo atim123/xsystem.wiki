@@ -1,8 +1,11 @@
-ллл
+Система графического программирования на базе BPMN 2.0 представлена двумя приложениями.
+
+Редактор диаграмм бизнес процессов 
 
 ![](https://github.com/atim123/xsystem/blob/master/wiki_img/doc2/Editor1.png)
 
-ллл
+
+Системная консоль управления бизнес процессов
 
 ![](https://github.com/atim123/xsystem/blob/master/wiki_img/doc2/Console1.png)
 
