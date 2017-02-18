@@ -25,7 +25,8 @@
 
    system -  описан в этом же репозитории (документация приведена ниже)
 
-[# Примеры использования](https://github.com/atim123/xsystem/wiki/%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-SQL-2.2)
+# Примеры
+[Примеры использования](https://github.com/atim123/xsystem/wiki/%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-SQL-2.2)
 
 #Описание проекта
 
