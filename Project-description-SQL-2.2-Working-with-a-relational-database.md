@@ -353,19 +353,19 @@ public static Stream<Map<String, Object>> stream(
                       Map<String, Object> params
                  )
   ```
+  
+  * The first parameter is connection - the connection to the database 
+  * The second parameter is the xml XML document 
+  * The third parameter is a path expression ХPATH. This expression identificeret query in XML document. 
+  * The fourth parameter to skip - how many records should be skipped 
+    If the parameter value is null sampling starts with 1 records
+  * The fifth parameter total - the maximum number of records to return 
+    If the parameter is null select all records 
+  * The sixth parameter params - parameters to the sql query
 
-  * Первый параметр connection - соединение с базой данных  
-  * Второй параметр xml - ХML документ  
-  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
-  * Четвертый параметр skip - сколько следует пропустить записей  
-    Если значение параметра null выборка начинается с 1 записи
-  * Пятый параметр total - максимальное количество возвращаемых записей  
-    Если значение параметра null выбираются все записи 
-  * Шестой параметр params - параметры sql запроса
-
- Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей
-
- Остальные методы являются производными от описанного выше метода
+ The return value is of type Stream\<Map\<String, Object\>\> is a set of records
+ 
+ Other methods are derived by the method described above
 ```
 public static Stream<Map<String, Object>> stream(
               Connection connection, 
@@ -392,9 +392,7 @@ public static Stream<Map<String, Object>> stream(
 
 ```
 
-* Метод Stream
-  Этот метод используется для выборки значения некоторого поля из выбранной записи  из базы данных.  
-  Имеет следующую сигнатуру
+* The Stream
 
 ```
 public static Stream<Map<String, Object>> stream(
@@ -404,17 +402,15 @@ public static Stream<Map<String, Object>> stream(
               Map<String, Object> params
              ) 
 ```
-  * Первый параметр connection - соединение с базой данных 
-  * Второй параметр xml - ХML документ  
-  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
-  * Четвертый параметр params - параметры sql запроса
+* The first parameter is connection - the connection to the database 
+* The second parameter is the xml XML document 
+* The third parameter is a path expression ХPATH. This expression identificeret query in XML document. 
+* The fourth parameter params - parameters to the sql query  
   
-  Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей 
+  The return value is of type Stream\<Map\<String, Object\>\> is a set of records 
 
-* Метод List   
-  Этот метод используется для выборки множества записей из базы данных.  
-  Имеет следующую сигнатуру
-
+* The List   
+  
  ```
 public static List<Map<String, Object>> stream(
                       Connection connection, 
@@ -425,22 +421,19 @@ public static List<Map<String, Object>> stream(
                       Map<String, Object> params
                  )
   ```
+  * The first parameter is connection - the connection to the database   
+  * The second parameter is the xml XML document   
+  * The third parameter is a path expression HRAT. This expression identify query in XML document.  
+  * The fourth parameter to skip - how many records should be skipped  
+    If the parameter value is null sampling starts with 1 records 
+  * The fifth parameter total - the maximum number of records to return  
+    If the parameter is null select all records  
+  * The sixth parameter params - parameters to the sql query
 
-  * Первый параметр connection - соединение с базой данных  
-  * Второй параметр xml - ХML документ  
-  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
-  * Четвертый параметр skip - сколько следует пропустить записей  
-    Если значение параметра null выборка начинается с 1 записи
-  * Пятый параметр total - максимальное количество возвращаемых записей  
-    Если значение параметра null выбираются все записи 
-  * Шестой параметр params - параметры sql запроса
+   The return value is of type Stream\<Map\<String, Object\>\> is a set of records 
 
- Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
-
-* Метод List   
-  Этот метод используется для выборки множества записей из базы данных.  
-  Имеет следующую сигнатуру
-
+* The List   
+  
  ```
 public static List<Map<String, Object>> List(
                       Connection connection, 
@@ -450,17 +443,19 @@ public static List<Map<String, Object>> List(
                  )
   ```
 
-  * Первый параметр connection - соединение с базой данных  
-  * Второй параметр xml - ХML документ  
-  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
-  * Четвертый параметр params - параметры sql запроса
+* The first parameter is connection - the connection to the database   
+  * The second parameter is the xml XML document   
+  * The third parameter is a path expression HRAT. This expression identify query in XML document.  
+  * The fourth parameter params - parameters to the sql query
 
- Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
+   The return value is of type Stream\<Map\<String, Object\>\> is a set of records 
 
 
-Ниже приведены пример использования этой группы методов:  
+
+The following is an example of using this group of methods:  
  
-  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  There is some XML resource . It has following sql
+
   ```
 <?xml version="1.0" encoding="UTF-8"?>
 <root>
@@ -476,7 +471,7 @@ public static List<Map<String, Object>> List(
      </order>
 </root>
   ```
-Фрагмент java кода иллюстрирующий вызов этого запроса
+A fragment of java code illustrating the invocation of this query
 
 ```
      Connection con=getConnection();
@@ -484,7 +479,7 @@ public static List<Map<String, Object>> List(
      List<Map <String, Object>> ret=  PAGE.list(con, xml,"order/getall", PAGE.params());
 ```
 
-  В данном случае sql запрос вернет следующую структуру данных
+  In this case the sql query will return the following data structure
 
 ```
   [
