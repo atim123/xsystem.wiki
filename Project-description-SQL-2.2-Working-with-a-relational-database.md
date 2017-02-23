@@ -238,7 +238,269 @@ A fragment of java code illustrating the invocation of this query
    }
 
 ``` 
-  It should be noted PAGE.params("orderer","4567","status","someStatus") the order of query parameters is arbitrary    
+  It should be noted PAGE.params("orderer","4567","status","someStatus") the order of query parameters is arbitrary  
+
+
+* Method row  
+  This method is used to fetch a single record from the database. 
+  Has the following signature 
+```
+public static Map<String, Object> row(Connection connection, Document xml, String path, Map<String, Object> params)
+```
+  * The first parameter is connection - the connection to the database
+  * The second parameter is the xml XML document  
+  * The third path - expression XPATH. This expression identifies query in XML document.  
+  * The fourth parameter params - parameters to the sql query
+
+The return value is of type Map\<String, Object\> or null if the entry is not found  
+
+Below is an example of usage:  
+
+  There is a XML resource it identifies the following sql query.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+       <getorder>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                select 
+                     status,
+                     orderer
+                where orderer=? 
+            </sql>    
+        </getorder>
+</root>
+  ```
+A fragment of java code illustrating the usage of this query 
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     Map<String, String> ret=PAGE.row(con, xml,"updateorder", PAGE.params("orderer","4567"));
+```
+    In this case the sql query will return the next data structure
+
+```
+   {
+     "status":"someStatus",
+     "orderid":"4567"
+   }
+
+``` 
+
+* Method rowValue  
+This method is used to fetch the value of a field from a selected record from the database.   
+Has the following signature   
+
+```
+public static Object rowValue(
+     Connection connection, 
+     Document xml, 
+     String path, 
+     Map<String, Object> params,
+     String rowName
+)
+```
+
+* The first parameter is connection - the connection to the database 
+* The second parameter is the xml XML document 
+* The third parameter is a path expression XPATH. This expression identifies query in XML document. 
+* The fourth parameter params - parameters to the sql query
+* The fifth parameter rowName - the name of the return fields from the selected record.
+  
+The return value is of type Object and represents the value of the  field 
+
+Below is an example of usage:
+
+ The XML resource   identifies the  sql request..
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+     <order>
+       <getstatus>
+            <parameter type="string" name="orderer"/>
+            <sql>
+                select 
+                     status
+                where orderer=? 
+            </sql>
+         </getstatus>
+       </order>    
+ </root>
+  ```
+A fragment of java code illustrating the invocation of this query using  rowValue
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+
+     String status=(String)PAGE.rowValue(con, xml,"updateorder", PAGE.params("order/getstatus","4567"),"status");
+```
+   In this case the sql query will return the value of the field "status"    
+    
+* The stream   
+  This method is used to fetch multiple records from the database. 
+  Has the following signature 
+
+ ```
+public static Stream<Map<String, Object>> stream(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Long skip, 
+                      Integer total, 
+                      Map<String, Object> params
+                 )
+  ```
+
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр skip - сколько следует пропустить записей  
+    Если значение параметра null выборка начинается с 1 записи
+  * Пятый параметр total - максимальное количество возвращаемых записей  
+    Если значение параметра null выбираются все записи 
+  * Шестой параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей
+
+ Остальные методы являются производными от описанного выше метода
+```
+public static Stream<Map<String, Object>> stream(
+              Connection connection, 
+              Document xml, 
+              String path, 
+              Map<String, Object> params
+             ) 
+     
+  public static List<Map<String, Object>> list(
+            Connection connection, 
+            Document xml, 
+            String path,
+            Long skip, 
+            Integer total, 
+            Map<String, Object> params
+          ) 
+
+  public static List<Map<String, Object>> list(
+          Connection connection, 
+          Document xml, 
+          String path, 
+          Map<String, Object> params
+       ) 
+
+```
+
+* Метод Stream
+  Этот метод используется для выборки значения некоторого поля из выбранной записи  из базы данных.  
+  Имеет следующую сигнатуру
+
+```
+public static Stream<Map<String, Object>> stream(
+              Connection connection, 
+              Document xml, 
+              String path, 
+              Map<String, Object> params
+             ) 
+```
+  * Первый параметр connection - соединение с базой данных 
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+  
+  Возвращаемое значение имеет тип Stream\<Map\<String, Object\>\> и представляет собой множество записей 
+
+* Метод List   
+  Этот метод используется для выборки множества записей из базы данных.  
+  Имеет следующую сигнатуру
+
+ ```
+public static List<Map<String, Object>> stream(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Long skip, 
+                      Integer total, 
+                      Map<String, Object> params
+                 )
+  ```
+
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр skip - сколько следует пропустить записей  
+    Если значение параметра null выборка начинается с 1 записи
+  * Пятый параметр total - максимальное количество возвращаемых записей  
+    Если значение параметра null выбираются все записи 
+  * Шестой параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
+
+* Метод List   
+  Этот метод используется для выборки множества записей из базы данных.  
+  Имеет следующую сигнатуру
+
+ ```
+public static List<Map<String, Object>> List(
+                      Connection connection, 
+                      Document xml, 
+                      String path,
+                      Map<String, Object> params
+                 )
+  ```
+
+  * Первый параметр connection - соединение с базой данных  
+  * Второй параметр xml - ХML документ  
+  * Третий параметр path - выражение ХPATH. Данное выражение идентифицирует запрос в хml документе.  
+  * Четвертый параметр params - параметры sql запроса
+
+ Возвращаемое значение имеет тип List\<Map\<String, Object\>\> и представляет собой множество записей
+
+
+Ниже приведены пример использования этой группы методов:  
+ 
+  Имеется некоторый хml ресурс В нем определен следующий запрос.
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <order>
+       <getall>
+             <sql>
+                select 
+                  status
+                  orderer
+                from someosticorders
+            </sql>    
+        </getall>
+     </order>
+</root>
+  ```
+Фрагмент java кода иллюстрирующий вызов этого запроса
+
+```
+     Connection con=getConnection();
+     Document   xml=getDocument();
+     List<Map <String, Object>> ret=  PAGE.list(con, xml,"order/getall", PAGE.params());
+```
+
+  В данном случае sql запрос вернет следующую структуру данных
+
+```
+  [
+    {
+     "status":"someStatus",
+     "orderid":"4567"
+   },
+   { 
+      "status":"someStatus3",
+     "orderid":"4568"
+   }
+   .....
+  ]
+
+``` 
+    
 
 
 
