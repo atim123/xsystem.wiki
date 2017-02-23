@@ -169,17 +169,17 @@ In each method have 'params'. This is parameters of  sql query
   * The fourth 'parameter' this is parameters to the sql query  
 
 
- Возвращаемое значение имеет тип Object. Оно зависит от того что возвращает sql запрос.   
- Это может быть   
-     * Число  (количество удаленных или модифицированных или созданных записей)
-     * Map\<String,Object\> Структра данных (запись)
-     * List\<Map\<String,Object\>\> Список структур данных (список записей)
+ The return value is of type Object. This value depends on what the sql query return.   
+ It can be     
+     * The number (the number of deleted or modified or created records)  
+     * Map\<String,Object\> It can be the data structure (record) 
+     * List\<Map\<String,Object\>\> It can be the list data structures  (record list) 
    
-  Ниже приведены примеры использования:  
-  * Пример 1  
+  Below are examples of usage:   
+  * example 1  
 
-  Имеется некоторый хml ресурс В нем определен следующий запрос.
-  ```
+  There is a XML resource. This XML have description an SQL query.  
+  ``` 
 <?xml version="1.0" encoding="UTF-8"?>
 <root>
        <updateorder>
@@ -193,7 +193,7 @@ In each method have 'params'. This is parameters of  sql query
         </updateorder>
 </root>
   ```
-Фрагмент java кода иллюстрирующий вызов этого запроса
+This fragment of java code illustrates the invocation of this query  
 
 ```
      Connection con=getConnection();
@@ -202,9 +202,9 @@ In each method have 'params'. This is parameters of  sql query
      PAGE.dml(con, xml,"updateorder", PAGE.params("status","someStatus","orderer","4567"));
 ```
 
-В данном случае sql запрос в принципе не возвращает ничего кроме количества измененных строк. И соответственно не используется. 
+In this case the sql query returns nothing except the number of rows affected.  
 
-  * Пример 2
+  * example 2
   
     ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -221,7 +221,8 @@ In each method have 'params'. This is parameters of  sql query
         </updateorder>
 </root>
   ```
-Фрагмент java кода иллюстрирующий вызов этого запроса
+A fragment of java code illustrating the invocation of this query
+
 
 ```
      Connection con=getConnection();
@@ -229,7 +230,7 @@ In each method have 'params'. This is parameters of  sql query
 
      Map<String, String> ret =PAGE.dml(con, xml,"updateorder", PAGE.params("orderer","4567","status","someStatus"));
 ```
- В данном случае sql запрос вернет следующую структуру данных
+ In this case sql query returns next data structure
 
 ```
    {
@@ -237,7 +238,8 @@ In each method have 'params'. This is parameters of  sql query
    }
 
 ``` 
-  Следует отметить PAGE.params("orderer","4567","status","someStatus") порядок параметров запроса произвольный   
+  It should be noted PAGE.params("orderer","4567","status","someStatus") the order of query parameters is arbitrary    
+
 
 
 
