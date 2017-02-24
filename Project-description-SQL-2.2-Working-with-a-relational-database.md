@@ -1327,13 +1327,14 @@ These functions have the following signatures
 The purpose of these functions is to check the transferred parameter for the type 
 
 
-Функция nowISODateAsString
-имеет следующую сигнатуру String nowISODateAsString()
-Данная функция возвращает текущую дату как строку в формате ISO-8601
+Функц nowISODateAsString
+Has the following signature   String nowISODateAsString()
+This function returns the current date as a string in ISO-8601 format 
 
 
 
-Ниже приведено краткое описание класса SqlFunctions
+
+The following is a brief description of the class SqlFunctions
 
  ```
    public class SqlFunctions {
@@ -1354,13 +1355,12 @@ The purpose of these functions is to check the transferred parameter for the typ
   
  
  ```
-Эта группа функций в MVEL выражениях имеет префикс SQL .
+This group functions to MVEL expressions have a prefix of SQL .
 
-В некоторых случаях возникает необходимость присвоить значение  позиционного параметра с помощью несложного  
-sql запроса. Это можно сделать с помощью представленной выше группы функций.
+In some cases there is a need to assign a value to a positional parameter with the help of simple   
+sql query. This can be done by using the above group of functions.  
 
-
-  Пример
+  Example
  
   ```
 
@@ -1385,7 +1385,7 @@ sql запроса. Это можно сделать с помощью пред�
         </get>
 
   ```
-  Первый фрагмент java кода
+  The first fragment java code
   
   ```
     Connection con=getConnection();
@@ -1394,12 +1394,13 @@ sql запроса. Это можно сделать с помощью пред�
      List ret=PAGE.list(con, xml,"createuser", PAGE.params());
 
   ```
-  Параметр 'patientid' не задан . Параметр id будет проинициализирован значением , которое вернет 
-  sql запрос  select curentuserid() as patientid
+
+The parameter 'patientid' is not specified . The id parameter will be initialized with the value returned 
+sql - select query curentuserid() as patientid
 
 
 
-  Второй фрагмент java кода
+ The second fragment java code
   
   ```
     Connection con=getConnection();
@@ -1408,8 +1409,8 @@ sql запроса. Это можно сделать с помощью пред�
      List ret=PAGE.list(con, xml,"createuser", PAGE.params("patientid","6F9619FF-8B86-D011-B42D-00CF4FC964FF"));
 
   ```
-  Параметр 'patientid' задан . 
-  Он будет проинициализирован значением '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
+  The parameter 'patientid' set .  
+It will be initialized with a value of '6F9619FF-8B86-D011-B42D-00CF4FC964FF'  
 
 
 
