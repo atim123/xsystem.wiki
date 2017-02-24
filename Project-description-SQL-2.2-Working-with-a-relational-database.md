@@ -1243,72 +1243,78 @@ tree-structured data
    In the result of execution is returned "ВАСЯ".
 
 
-Функция in   
-имеет следующую сигнатуру Boolean in(String path, Object... values)
-Данная функция возвращает значение истина в том случае если значение элемента заданного с помощью выражения
-PATH (первый параметр) совпадет хотя бы с одним значением из списка остальных параметров
+Function in   
+Has the following signature Boolean in(String path, Object... values)  
+This function returns true if the value of the element specified by the expression  
+PATH (first parameter) matches at least one value from a list of other parameters  
 
- Пример
+ Example
 
 
-   Структура данных
+  Data structure  
  ``` 
   {"person":{"name":"ВАСЯ","age":15}}
 
 ```
-   Фрагмент MVEL выражения
+   Fragment MVEL expressions
  ```
    PAGE.in("person/name","ЖЕНЯ","ВАСЯ")
  ```
-   В результате исполнения будет возвращено true.
+   In the result of execution is returned true.
   
-   Фрагмент MVEL выражения
+   Fragment MVEL expressions
  ```
    PAGE.in("person/name","ЖЕНЯ","ДИМА","ИГНАТ")
  ```
   
-   В результате исполнения будет возвращено false
+   In the result of execution is returned false
 
 
-   Функция exist  
-имеет следующую сигнатуру Boolean exist(String path)
-Данная функция возвращает значение истина в том случае если существует элемент удовлетворяющий заданному выражению PATH  
+   Function exist  
+Has the following signature Boolean exist(String path)
+This function returns true if there is element matching the PATH expression  
 
 
-   Структура данных
+
+    Data structure   
  ``` 
   {"person":{"name":"ВАСЯ","age":15}}
 
 ```
-   Фрагмент MVEL выражения
+   Fragment MVEL expressions
+
  ```
    PAGE.exist("person/firsname")
  ```
-   В результате исполнения будет возвращено false (не существует элементов удовлетворяющий заданному выражению PATH)  
+  
+  The result of the execution will return false (there are no elements matching the PATH expression)   
 
 
-Функция guid  
-имеет следующую сигнатуру String guid() 
-Данная функция возвращает уникальный 128-битный идентификатор.
+Function guid  
+Has the following signature  String guid() 
+This function returns a unique 128-bit identifier.
 
-Пример 
+Exanple
 
-   Фрагмент MVEL выражения
+   Fragment MVEL expressions
+
+
  ```
    PAGE.guid()
- ```
-  В результате исполнения будет возвращено значение уникального идентификатор. 
-  К примеру - '6F9619FF-8B86-D011-B42D-00CF4FC964FF'  
+ ```  
+  As a result of execution the value will be returned a unique identifier. 
+For example - '6F9619FF-8B86-D011-B42D-00CF4FC964FF'  
 
 
-Функция isGuid
-имеет следующую сигнатуру Boolean isGuid(Object obj)
-Данная функция определяет можно ли рассматривать переданный ей параметр как уникальный 128-битный идентификатор.
+Function  isGuid
+Has the following signature  Boolean isGuid(Object obj)
 
+This function determines whether it is possible to consider the passed parameter as a unique 128-bit identifier  
+
+
+ Check type functions. 
+These functions have the following signatures
  
-Функции проверки типа.  
-Эти  функции имеют следующие сигнатуры:
-
      boolean isBytes(Object o)   
      boolean isMap(Object o)  
      boolean isList(Object o)
@@ -1318,7 +1324,7 @@ PATH (первый параметр) совпадет хотя бы с одни�
      boolean isInt(Object o)
      boolean isDouble(Object o) 
    
-  Назначение этих функций - проверка принадлежности переданного параметра данному типу    
+The purpose of these functions is to check the transferred parameter for the type 
 
 
 Функция nowISODateAsString
