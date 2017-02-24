@@ -1480,24 +1480,24 @@ SELECT code, good, bad
  where clz='1'
 ```
 
-Этот запрос не имеет позиционных параметров
-Для того что бы запрос не имел параметров В секции \<parameter\> используется следующая техника
+This request has no positional parameters  
+In order that the query had no parameters In the section \<parameter\> use the following technique  
 ```
 <parameter type="string" name="id" if="id!=null"/>
 ```
 
-Будет вычислено значение атрибута if , заданное выражением ``` id!=null ```  
-Оно вернет false.  Позиционный параметр id не будет участвовать при исполнение запроса.
+Will be calculated the value of the attribute if specified by the expression  ``` id!=null ```  
+It will return false. Positional parameter id will not participate in the execution of the request.  
 
-В секции /<sql/> определена макроподстановка.
-Синтаксис макроподстановок описан в документации MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
+In section /<sql/> defines the macro expansion.
+The syntax of the macros described in the documentation of MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
 
 ```
             <sql>
                 @{sql}
             </sql>
 ```
-После того как макроподстановка будет разрешена секция \<sql\> будет иметь такой вид
+After the macro substitution will be allowed section \<sql\> will look like this  
  
 ```
             <sql>
@@ -1508,7 +1508,7 @@ SELECT code, good, bad
             </sql>
 ```
 
-После всех этих преобразований хml ресурс описывающий это запрос примет такой вид.
+After all these transformations XML resource describing the query will look .  
 
 ```
 <getdetails>
