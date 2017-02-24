@@ -1414,10 +1414,10 @@ It will be initialized with a value of '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
 
 
 
-* Тег \<define\>  
-  Группа тегов define в основном предназначена для использование техники макроподстановки.
+* Tag \<define\>  
+Group tags are designed to define the use of macros.  
 
-Пример 
+Example  
 
 ```
 <getdetails>
@@ -1442,24 +1442,26 @@ It will be initialized with a value of '6F9619FF-8B86-D011-B42D-00CF4FC964FF'
 
 ```
   
-Первый Фрагмент java кода
+The first Fragment java code  
 
 ```
 List ret=PAGE.list(con, xml,"getdetails", PAGE.params());
 
-```
-При обработки запроса первыми вычисляются все секции заданные тегом \<define\>  
-В данном случае параметры запроса не заданы.  
+```  
 
-Для этой секции \<define    type="string" name="sql" if="id==null"\>
+When processing the first query calculates all of the sections specified tag \<define\> 
+In this case, the query parameters are not specified  
 
-Условие if="id==null" вернет значение true 
+For this section \<define    type="string" name="sql" if="id==null"\>
 
-А для этой секции   \<define    type="string" name="sql" if="id!=null" \>
+Condition if="id==null" return true 
 
-Условие if="id!=null" вернет значение false
+But for this section   \<define    type="string" name="sql" if="id!=null" \>
 
- Будет вычислено выражение определенное теле в первой секции define
+
+Condition if="id!=null" return false
+
+ To evaluate the expression body specified in the first section define  
 
 ```
 <define    type="string" name="sql" if="id==null"> 
@@ -1469,8 +1471,8 @@ List ret=PAGE.list(con, xml,"getdetails", PAGE.params());
   </define>
 ```
 
-Результат будет помещен в переменную с именем sql . Имя переменной задается атрибутом name  ``` name="sql" ```
-Переменная sql будет содержать следующий sql запрос  
+The result is placed in a variable named sql . The variable name is set by name attribute `` name= 'sql' ``
+The variable sql contains the following sql query  
 
 ```
 SELECT code, good, bad
