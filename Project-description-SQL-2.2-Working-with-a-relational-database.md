@@ -495,6 +495,183 @@ A fragment of java code illustrating the invocation of this query
   ]
 
 ``` 
+
+**Interface PageHelper**
+  
+All methods of the PAGE class,  as first parameter use database connection 
+and XML document as the second. Very often the group of queries uses the same database connection
+and the same XML resource, which described sql queries. PageHelper interface allows you to group those queries
+inside some block of code.
+    
+  
+  The following is a description of this interface.
+
+```
+package org.xsystem.sql2.page;
+
+import java.sql.Connection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+import org.w3c.dom.Document;
+
+public interface PageHelper {
+    public Connection getConnection();
+    public Document   getDocument();
+    
+    public default Object dml(String path, Map<String, Object> params) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Object ret= PAGE.dml(con, xml,path,params);
+        return ret;
+    }
+    
+    public default Map<String, Object> row(String path, Map<String, Object> params) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Map<String, Object> ret= PAGE.row(con, xml,path,params);
+        return ret;
+    }
+    
+   public default Object rowValue(String path, Map<String, Object> params,String rowName) {
+        Connection con=getConnection();
+        Document   xml=getDocument();
+        Object  ret= PAGE.rowValue(con, xml,path,params,rowName);
+        return ret;
+    }
+  
+   public default Stream<Map<String, Object>> stream(String path, Map<String, Object> params){
+       Connection con=getConnection();
+        Document   xml=getDocument();
+        Stream<Map<String, Object>> ret= PAGE.stream(con, xml,path,params);
+        return ret;
+   }
+           
+   public default List<Map<String, Object>> list(String path, Map<String, Object> params){
+       Connection con=getConnection();
+        Document   xml=getDocument();
+        List<Map<String, Object>> ret= PAGE.list(con, xml,path,params);
+        return ret;
+   }
+}
+
+
+```
+
+An example of using this interface
+
+A fragment of java code
+
+```
+public class UserTaskExecution extends Execution implements PageHelper {
+  .....
+    public String createUserTask(Token token) {
+        String processId = token.getProcess();
+        String tokenId = token.getId();
+
+        Reference<FlowNode> ref = owner.getFlowNode(token);
+
+        UserTask node = (UserTask) ref.resolvedReference();
+
+        String name = node.getName();
+
+        String formKey = null;
+        Rendering rendering = node.getRendering();
+        if (rendering != null) {
+            formKey = rendering.getFormKey();
+        }
+        Map<String, String> ret = (Map) dml("createtask", PAGE.params(
+                "process", processId,
+                "token", tokenId,
+                "name", name,
+                "formkey", formKey
+        ));
+
+        String taskId = ret.get("id");
+
+        return taskId;
+    }
+  ...
+   //--------------------------------------------------------------------------
+    @Override
+    public Connection getConnection() {
+        return JDBCTransationManager2.getConnection();
+    }
+
+    @Override
+    public Document getDocument() {
+        ClassLoader classLoader = this.getClass().getClassLoader();
+        return XMLUtil.getDocumentFromResourcesE(MachineConfig.taskxml, classLoader);
+    }
+``` 
+
+A description of the XML resource containing the queries used in this class
+
+```
+
+ <?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+    
+    <createtask>
+        <parameter type="string" name="process"/>
+        <parameter type="string" name="token"/>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="formkey"/>
+        <parameter type="string" name="id" value="PAGE.guid()"/>
+        <sql>
+            insert into bpmn2.v_task(process,token,name,formkey,id)
+            values  (?,?,?,?,?)  
+            returning  id as id
+        </sql>
+            
+    </createtask>
+
+    <gettaskbytoken>
+        <parameter type="string" name="token"/>
+        <sql>
+            select id,
+            process,
+            token,
+            name,
+            formkey
+            from bpmn2.v_task
+            where token=?
+        </sql>
+    </gettaskbytoken>        
+      
+    <complitetask>
+        <parameter type="string" name="id"/>
+        <sql>
+            update bpmn2.v_task set
+            token=null,
+            finished=now()
+            where id=?
+        </sql>     
+    </complitetask>            
+                                    
+    <creategroup>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="id"/>
+        <sql>
+            insert into bpmn2.v_task_group(name,id)
+            values  (?,?)  
+        </sql>
+    </creategroup>
+    <createuser>
+        <parameter type="string" name="name"/>
+        <parameter type="string" name="id"/>
+        <sql>
+            insert into bpmn2.v_task_user(name,id)
+            values  (?,?)  
+        </sql>
+    </createuser>
+    
+</root>
+
+
+``` 
+
     
 
 
