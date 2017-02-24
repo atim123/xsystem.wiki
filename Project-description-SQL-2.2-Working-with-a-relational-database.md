@@ -670,7 +670,62 @@ A description of the XML resource containing the queries used in this class
 </root>
 
 
-``` 
+```
+
+**Class SQL**
+
+In some cases there is a need to describe the texts of the sql queries directly 
+in the java code. For this purpose there is a class org.xsystem.sql2.page.SQL
+
+
+Below is its description
+
+ ```
+public class SQL {
+          
+     public static Object[] arglist(Object... args)
+
+     public static Object exec(Connection connection, String sql)
+    
+     public static Object exec(Connection connection, String sql, Object[] params)
+     
+     public static List list(Connection connection, String sql, Object[] params)
+     
+     public static List list(Connection connection, String sql)
+
+     public static Map row(Connection connection, String sql)
+     
+    public static Object exec(Connection connection, String sql, Object[] params,boolean singleRow)
+ 
+}
+
+ ```
+Example usage
+
+ ```
+   public void onCreateConnection(Connection connection) {
+        Subject subject = SecurityUtils.getSubject();
+        Session session = subject.getSession();
+        Object principal = subject.getPrincipal();
+        Object id = session.getAttribute("id");
+        if (id == null) {
+            SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(principal));
+        }
+    
+
+ ```
+
+In the above example, the code fragment    
+```
+SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(principal));
+```
+shows the description of an sql query directly in the java code  
+
+
+
+
+
+ 
 
     
 
