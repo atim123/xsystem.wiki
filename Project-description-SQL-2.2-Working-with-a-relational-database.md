@@ -745,15 +745,17 @@ Example
      </order>
 </root>
   ```
- Фрагмент java кода
+ A fragment of java code
 ```
  PAGE.list(con, xml,"order/getall", PAGE.params());
 ```
- Выражение ХPATH в данном случае order/getall задает расположение описания sql запроса внутри ХML документа
- 
-  Ниже приведен пример хml документа содержащий sql запросы. Это пример довольно сложный и приведен только для того
-  что бы продемонстрировать все элементы из которых строятся запросы
+ The expression of ХPATH in this case, order/getall specifies the location of the description of an sql query inside XML document  
 
+
+ The following is an example XML document containing sql queries. This example is fairly complicated and is given only to
+that would demonstrate all the elements from which to build the queries  
+
+  
 ```
   <?xml version="1.0" encoding="UTF-8"?>
 
@@ -790,12 +792,14 @@ Example
 </root>
 ```
 
-Описание sql запроса состоит из нескольких элементов (xml тегов). Ниже приводится описание этих тегов и их атрибутов  
+Description of sql query consists of several elements (xml tags). The following is a description of these tags and their attributes  
 
-* Тег \<sql\>  
-  Внутри тега sql описывается sql запрос к базе данных. Тег sql является обязательным.
+* Tag \<sql\>  
+
+  Inside the tag sql describes an sql query to the database. The tag sql is required.
   
-  Пример 
+  Example  
+
 ```
    <getusers>
         <sql>
