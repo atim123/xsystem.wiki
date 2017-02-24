@@ -1074,12 +1074,15 @@ the value attribute
    <parameter type="string" name="id" value="PAGE.guid()"/>
  ``` 
 
-* Aтрибут if 
-  Данный атрибут служит для условной инициализации позиционного параметра.    
-  Позиционный параметр будет проинициализирован если значение MVEL выражения истина то значение параметра 
-  будет проинициализировано.
+* Attribute if 
   
-  Пример
+  This attribute is used for conditional initialization of the positional parameter. 
+Positional parameter will be initialized if the value of MVEL expressions are true then the value of the parameter 
+it will be initialized.This attribute is used for conditional initialization of the positional parameter. 
+Positional parameter will be initialized if the value of MVEL expressions are true then the value of the parameter 
+it will be initialized.
+ 
+  Example
  
   ```
 
@@ -1104,7 +1107,7 @@ the value attribute
         </get>
 
   ```
-  Первый фрагмент java кода
+  The first fragment java code
   
   ```
     Connection con=getConnection();
@@ -1113,10 +1116,10 @@ the value attribute
      List ret=PAGE.list(con, xml,"createuser", PAGE.params());
 
   ```
-  Параметр 'patientid' не задан . Параметр id будет проинициализирован значением '14567'
+  The parameter 'patientid' is not specified . The id parameter will be initialized with a value of '14567'
 
 
-  Второй фрагмент java кода
+  The second fragment java code
   
   ```
     Connection con=getConnection();
@@ -1125,17 +1128,18 @@ the value attribute
      List ret=PAGE.list(con, xml,"createuser", PAGE.params("patientid","UUUUUU"));
 
   ```
-  Параметр 'patientid' задан . Параметр id будет проинициализирован значением 'UUUUUU'
+  The parameter 'patientid' set . The id parameter will be initialized with a value of 'UUUUUU'
 
 
-  Ниже приводится список дополнительных функций которые могут использоваться в MVEL выражениях.
-  Приведенные ниже функции реализованы в классах   
-  org.xsystem.sql2.page.functions.PageFunctions и org.xsystem.sql2.page.functions.SqlFunctions
+  The following is a list of additional functions that can be used in MVEL expressions.
 
-  Функции org.xsystem.sql2.page.functions.PageFunctions
-  Эта группа функций в MVEL выражениях имеет префикс PAGE
+  The following functions are implemented in the classes 
+org.xsystem.sql2.page.functions.PageFunctions and org.xsystem.sql2.page.functions.SqlFunctions   
+ 
+  Functions org.xsystem.sql2.page.functions.PageFunctions
+  This group functions to MVEL expressions has the prefix PAGE
 
-  Ниже приведено краткое описание класса PageFunctions
+  The following is a brief description of the class PageFunctions
 
   ```
    public class PageFunctions {
