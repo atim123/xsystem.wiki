@@ -1183,7 +1183,7 @@ org.xsystem.sql2.page.functions.PageFunctions and org.xsystem.sql2.page.function
 
   ```
 
-Feature List   
+Function List   
 has the following signature List List(Object... values)  
  
  Example  
@@ -1196,48 +1196,51 @@ has the following signature List List(Object... values)
    ["AAAA","BBBB","CCC"]
 
  ``` 
-  Функция set 
- имеет следующую сигнатуру Set  set(Object... values)
- Данная функция в качестве результата возвращает множество сконструированное из переданных ей параметров.
+  Function set 
+  Has the following signature Set set(Object... values)
+ 
+  This function as a result returns a set constructed from the passed parameters. 
+
   
-  Пример
- Фрагмент MVEL выражения
+  Example  
+ Fragment MVEL expressions  
  ```
    PAGE.set("AAAA","BBBB","CCC")
  ```
 
-Функция structure 
- имеет следующую сигнатуру Map  structure(Object... values)
- Конструирует Map из переданных ей параметров
+Function structure 
+ Has the following signature Map  structure(Object... values)
+ Constructs a Map from the passed parameters  
 
-    Пример
- Фрагмент MVEL выражения
+ Example  
+ Fragment MVEL expressions  
+
  ```
    PAGE.structure("name","ВАСЯ","age",15)
  ```
-Результат исполнения
+The result of the execution
  ```
    {"name":"ВАСЯ","age":15}
 
  ``` 
 
-Функция path   
-имеет следующую сигнатуру Object path(String path)
-Данный фреймворк использует org.apache.commons.jxpath https://commons.apache.org/proper/commons-jxpath/
-Этот Фреймворк org.apache.commons.jxpath позволяет использовать выражение ХPATH для доступа к элементам
-древовидной структуры данных.
+Function  path   
+Has the following signature Object path(String path)  
+This framework uses a org.apache.commons.jxpath https://commons.apache.org/proper/commons-jxpath/
+This Framework org.apache.commons.jxpath allows to use the expression of ХPATH to access the elements
+tree-structured data
 
-     Пример
-   Структура данных
+   Example  
+   Data structure
  ``` 
   {"person":{"name":"ВАСЯ","age":15}}
 
 ```
-   Фрагмент MVEL выражения
+   Fragment MVEL expressions
  ```
    PAGE.path("person/name")
  ```
-   В результате исполнения будет возвращено "ВАСЯ".
+   In the result of execution is returned "ВАСЯ".
 
 
 Функция in   
