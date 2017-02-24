@@ -856,10 +856,11 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
  
  Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.  
   
-   * Aтрибут name 
+   * Attribute name 
 
-      Атрибут name предназначен для связывания контекста параметров с позиционными параметрами sql запроса. 
-      Приведенный выше пример иллюстрировал это.
+      The name attribute is to associate context parameters with positional parameters in sql query
+
+      The above example illustrated that.
       
      ```
      PAGE.dml(con, xml,"updateorder", PAGE.params(
@@ -869,8 +870,8 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
        ```
      
 
-      В контекст параметров запроса было передано id со значением "4567" и firstname со значением "ВАСЯ"
-      В момент исполнения sql запроса позиционные параметры были проинициализированы следующим образом  
+In the context of the query parameters was transferred id with a value of "4567" and firstname with the value "ВАСЯ"  
+At the time of execution of an sql query positional parameters were initialized as follows    
       ```
       <updateusers>
          <parameter type="string" name='id'/>
@@ -887,15 +888,15 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
     </updateusers>
     ```   
 
-    Первый позиционный параметр получил значение "4567" второй значение "ВАСЯ" 
-    и третий "4567"
+    The first positional parameter got a value of "4567" second value "ВАСЯ"   
+    and the third "4567"
+    
+   * Attribute type  
 
-   * Aтрибут type  
-
-     Атрибут type задает тип позиционного параметра
+     The type attribute specifies the type of the positional parameter
      
 
-| Значение атрибута    | java type            |  jdbc type             |
+| The value of the attribute    | java type            |  jdbc type             |
 | -------------------- |:--------------------:|  --------------------: |
 | STRING          | String.class       | VARCHAR          |
 | BIT             | Boolean.class           | BIT               |
@@ -932,9 +933,9 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
 | SQLXML   | java.sql.SQLXML.class       | SQLXML    |
 
 
-Класс PAGE поддерживает механизм конвертирования объектов разных типов.
+The PAGE class supports a mechanism for converting objects of different types.  
 
-Пример
+Example
 ```
 <get>
             <parameter type="string" name='id' />
@@ -949,7 +950,7 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
   </get>
 ```
 
-Фрагмен java кода
+Piece of java code
 
    ```
      Connection con=getConnection();
@@ -958,15 +959,16 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
      Integer id=4567;
      Map<String, String> ret=PAGE.row(con, xml,"get", PAGE.params("id",id));
 ```
-В качестве значения параметра id передается целое число 4567. В процессе обработки это число  
-будет конвертировано в строку. Это произойдет потому что в описание запроса параметр id описан как string
+
+As the value of the id parameter is passed the integer 4567. In the process of processing this number 
+be converted to a string. This happens because the request parameter id described as string
 
 ```
   <parameter type="string" name='id' />
 
 ```
 
-Механизм конвертирования описан в классе org.xsystem.sql2.convertor.DefaultConvertor
+The mechanism of conversion described in the class org.xsystem.sql2.convertor.DefaultConvertor
 
 
 | Базовый тип aтрибута | Допустимые тип параметра        |
@@ -1029,11 +1031,12 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
 
 
 
-* Aтрибут value
-  Aтрибут value позволяет вычислить значение позиционного параметра с помощью выражения.
-  В качестве языка для этого выражения используется MVL https://github.com/imona/tutorial/wiki/MVEL-Guide 
+* Attribute  value
 
-  Пример 
+  The value attribute allows you to calculate the value of a positional parameter using an expression.
+  As the language for this expression is used MVL https://github.com/imona/tutorial/wiki/MVEL-Guide 
+
+  Example 
 ```
   <createuser>
           <parameter type="string" name='firstname'/>
@@ -1053,7 +1056,7 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
     </createuser>
    ```
 
-   Фрагмен java кода
+   Piece of java code
 
    ```
      Connection con=getConnection();
@@ -1061,10 +1064,11 @@ the parameter tag with the name attribute equal to 'id' is found twice because t
 
      Map<String, String> ret=PAGE.row(con, xml,"createuser", PAGE.params("firstname","bacz"));
   ```
- Приведенный выше пример иллюстрируют использование атрибута value.
- SQL запрос требует двух позиционных параметров, а подается только один PAGE.params("firstname","bacz")
- Второй параметр id вычисляется внутри описания sql запроса с помощью выражения MVEL, заданного внутри 
- атрибута value 
+ The above example illustrate the use of the value attribute.
+ 
+ SQL query requires two positional parameters, and is only one PAGE.params("firstname","bacz")
+The second parameter id is computed within the definition of sql query using MVEL expressions defined inside 
+the value attribute  
   
  ```
    <parameter type="string" name="id" value="PAGE.guid()"/>
