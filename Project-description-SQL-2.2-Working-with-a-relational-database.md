@@ -722,14 +722,14 @@ SQL.exec(connection, "{call set_config('user.current',?, false)}", SQL.arglist(p
 shows the description of an sql query directly in the java code  
 
 
-**Описание структуры хml для SQL запросов** 
+**The description of the structure of XML for SQL queries** 
 
-Как было показано выше sql запросы оформляются в хml документах.  
-Нет ни каких особенных требований к структуре этих документов. Есть требования к фрагментам этих документов,  
-в которых непосредственно описываются sql запросы. Как было показано выше фрагмент хml документа в котором  
-описан запрос задается с помощью выражения XPATH.
+As shown above, the sql queries are issued in XML documents. 
+There is not any special design requirements of these documents. There are requirements for the fragments of these documents, 
+which directly describes the sql queries. As shown above a fragment of the XML document in which 
+described request is specified using XPATH expressions
 
-Пример
+Example 
   ```
 <?xml version="1.0" encoding="UTF-8"?>
 <root>
