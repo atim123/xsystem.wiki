@@ -854,7 +854,8 @@ the following positional parameters in the query.
  In the above java code the parameter id is set once. And in an xml resource describes the resource 
 the parameter tag with the name attribute equal to 'id' is found twice because the query has three positional parameters 
  
- Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.  
+Tag \<parameter\> has the following attributes: type, name , if, value. The following is a description of these attributes.  
+
   
    * Attribute name 
 
@@ -1181,15 +1182,16 @@ org.xsystem.sql2.page.functions.PageFunctions and org.xsystem.sql2.page.function
 }
 
   ```
- Функция List 
- имеет следующую сигнатуру List  list(Object... values)
+
+Feature List   
+has the following signature List List(Object... values)  
  
- Пример
- Фрагмент MVEL выражения
+ Example  
+ Fragment MVEL expressions
  ```
    PAGE.list("AAAA","BBBB","CCC")
  ``` 
- Результат исполнения
+ The result of the execution
  ```
    ["AAAA","BBBB","CCC"]
 
