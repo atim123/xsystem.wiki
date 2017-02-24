@@ -752,7 +752,8 @@ Example
  The expression of ХPATH in this case, order/getall specifies the location of the description of an sql query inside XML document  
 
 
- The following is an example XML document containing sql queries. This example is fairly complicated and is given only to
+ The following is an example XML document containing sql queries. 
+This example is fairly complicated and is given only to
 that would demonstrate all the elements from which to build the queries  
 
   
@@ -818,13 +819,15 @@ Description of sql query consists of several elements (xml tags). The following 
 
 ```  
 
-* Тег \<parameter\>  
-  Группа тегов parameter описывают позиционные параметры  sql запроса. Каждый тег описывает один позиционный параметр.  
-  Тегов parameter должно быть столько , сколько параметров содержит sql запрос.  
-  Так как тег описывает позиционный параметр порядок следования тегов  parameter важен, и должен совпадать с порядком  
-  следования позиционных параметров в запросе.
+* Tag \<parameter\>  
   
-  Пример
+  Group of tags parameter to describe positional parameters of an sql query. Each tag describes a single positional parameter. 
+The tags parameter must be as long as the parameters contains the sql query. 
+Since the tag describes the positional parameter order of the parameter tags are important and must match the order 
+the following positional parameters in the query. 
+  
+  
+  Example
 ```
   <updateusers>
          <parameter type="string" name='id'/>
@@ -840,7 +843,7 @@ Description of sql query consists of several elements (xml tags). The following 
           ]]>
     </updateusers>
 ```
- Фрагмент java кода иллюстрирующий вызов этого запроса
+ A fragment of java code illustrating the invocation of this query  
 
 ```
      PAGE.dml(con, xml,"updateorder", PAGE.params(
@@ -848,8 +851,8 @@ Description of sql query consists of several elements (xml tags). The following 
                      "firstname","ВАСЯ"
      ));
 ```
- В приведенном выше java коде параметр id задается один раз. А в xml  ресурсе описывающем ресурс 
- тег  parameter с атрибутом name равным 'id' встречается дважды , так как запрос имеет три позиционных параметра   
+ In the above java code the parameter id is set once. And in an xml resource describes the resource 
+the parameter tag with the name attribute equal to 'id' is found twice because the query has three positional parameters 
  
  Тег \<parameter\> имеет следующие атрибуты: type, name, if ,value. Ниже приводится описание этих атрибутов.  
   
