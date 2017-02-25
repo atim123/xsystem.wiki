@@ -1521,25 +1521,24 @@ After all these transformations XML resource describing the query will look .
  </getdetails>
 
 ```
-
-Второй Фрагмент java кода
+The second Fragment java code
 
 ```
 List ret=PAGE.list(con, xml,"getdetails", PAGE.params("id","6F9619FF-8B86-D011-B42D-00CF4FC964FF"));
 
 ```
-При обработки запроса первыми вычисляются все секции заданные тегом \<define\>  
-В данном случае параметр запроса задан  PAGE.params("id","6F9619FF-8B86-D011-B42D-00CF4FC964FF").  
+When processing the first query calculates all of the sections specified tag \<define\> 
+In this case, the query parameter is specified PAGE.params("id","6F9619FF-8B86-D011-B42D-00CF4FC964FF").
 
-Для этой секции \<define    type="string" name="sql" if="id==null"\>
+For this section \<define    type="string" name="sql" if="id==null"\>
 
-Условие if="id==null" вернет значение false 
+Condition  - if="id==null" return false 
 
-А для этой секции   \<define    type="string" name="sql" if="id!=null" \>
+But for this section   \<define    type="string" name="sql" if="id!=null" \>
 
-Условие if="id!=null" вернет значение true
+Condition if="id!=null" return true
 
- Будет вычислено выражение определенное теле в втрой секции define
+ To evaluate the expression defined in the second body section define
 
 ```
 <define    type="string" name="sql" if="id!=null" > 
@@ -1551,8 +1550,8 @@ List ret=PAGE.list(con, xml,"getdetails", PAGE.params("id","6F9619FF-8B86-D011-B
 
 ```
 
-Результат будет помещен в переменную с именем sql . Имя переменной задается атрибутом name  ``` name="sql" ```
-Переменная sql будет содержать следующий sql запрос  
+The result is placed in a variable named sql. The name of the variable specified by the name attribute  ``` name="sql" ```
+The variable sql contains the following sql query
 
 ```
 select code,
@@ -1561,24 +1560,24 @@ from rfhir.v_obs_being_activity_mood_related
 where id=?
 
 ```
-
-Этот запрос  имеет один позиционный параметров и необходимо в секции parameter его задать.
+This query has one positional parameter and must be set in the section '\<parameter\>'  .
 ```
 <parameter type="string" name="id" if="id!=null"/>
 ```
 
-Будет вычислено значение атрибута if , заданное выражением ``` id!=null ```  
-Оно вернет true.  Позиционный параметр id будет участвовать при исполнение запроса.
+Will be calculated the value of the attribute if if , the specified expression ``` id!=null ```  
+It will return true.  Positional parameter id will participate in the execution of the request
 
-В секции /<sql/> определена макроподстановка.
-Синтаксис макроподстановок описан в документации MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
+In section /<sql/> defines the macro expansion.  
+The syntax of the macros described in the documentation of MVEL MVEL https://github.com/imona/tutorial/wiki/MVEL-Guide
 
 ```
             <sql>
                 @{sql}
             </sql>
 ```
-После того как макроподстановка будет разрешена секция \<sql\> будет иметь такой вид
+After the macro substitution will be allowed section \<sql\> will look like this
+
  
 ```
             <sql>
@@ -1590,8 +1589,7 @@ where id=?
                
             </sql>
 ```
-
-После всех этих преобразований хml ресурс описывающий это запрос примет такой вид.
+After all these transformations XML resource describing the query will look.
 
 ```
 <getdetails>
@@ -1606,24 +1604,24 @@ where id=?
 
 ```
 
-Описание тега \<define\> 
+Description of tag \<define\>  
 
-Данный тег имеет следующие атрибуты  
 
-Атрибут type определяет тип заданного в теле тега выражения  
+This tag has the following attributes  
 
-Атрибут name определяет переменную куда будет присвоено вычисленное заданного в теле тега выражение
+The type attribute specifies the type specified in the body tag of the expression  
 
-Атрибут if задает условие когда данная секция будет вычисляться
+The name attribute identifies the variable which will be calculated has set in the body tag expression  
+
+The 'if' attribute  specifies a condition when the section will be calculated
+
   
       
    
-  
-  
-Технику define можно использовать для группы запросов. Для этих целей используется  
-тег \<definitions\> . Внутри этого тега задаются теги \<define\>.   
+ Define the technique can be used to group queries. For this purpose 
+tag \<definition\> . Inside of this tag set the tags \<define\>.   
 
-Пример \<define\>
+Example \<define\>
 
 ```
 
@@ -1679,9 +1677,9 @@ where id=?
 
    ...
   ```
-Приведенное выше описание группы sql запроса эквивалентно следующему
+The above description of the group sql query equivalent to the following  
 
-Пример  
+Example 
 ```
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1746,8 +1744,8 @@ where id=?
    ...
   ```
 
-В приведенном выше примере два sql запроса имеют одинаковые секции define. С помощью тега  \<definitions\>
-эти описания собраны в одну группу и вынесены из описания этих sql запросов.
+In the above example, the two sql statements have the same section define. With the tag \<definitions\>
+these descriptions are collected into one group and taken from the descriptions of these sql queries.  
 
 ```
 
