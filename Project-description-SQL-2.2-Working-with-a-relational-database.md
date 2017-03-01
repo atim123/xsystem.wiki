@@ -1771,10 +1771,10 @@ these descriptions are collected into one group and taken from the descriptions 
 ```   
 
    
-   
-Расширения написанные для работы с ORACLE.
+The extension is written to work with ORACLE.   
+
   
-Пример 
+Example 
 ```
 <test24>
         <parameter type="string" name="ID" in="true"/>
@@ -1789,18 +1789,21 @@ these descriptions are collected into one group and taken from the descriptions 
  </test24>
 ```
 
-Атрибут objecttype позволяет опредилить пользовательский тип данных к примеру "COMPLEX_ARR2"
-В определение параметров можно указать что это за параметр входной in="true" (по умолчанию все 
-параметры являются входными) , или выходной out="true"
+The objecttype attribute allows you to assign custom data type for example "COMPLEX_ARR2"
+In the definition of the parameters, you can specify what kind of parameter input in="true" (by default, all 
+the parameters are input) or output out="true"
 
-# Описание класса PageServlet2..
-  Этот servlet реализован в пакете org.xsystem.sql2.http.  
-  С его помощью реализуются rest методы для работы с базой данных   
+
+# Description  class PageServlet2..
+  This servlet is implemented in the package org.xsystem.sql2.http.  
+  With it implemented rest methods for working with the database  
+ 
 
   
- Подключение PageServlet2 к веб приложению.
+  Include PageServlet2 into a web application 
 
- Ниже приводится фрагмент файла web.xml иллюстрирующий подключение этого сервлета 
+  Below is a snippet of the file web.xml illustrating the prepare of this servlet
+ 
 
 ```
 
@@ -1821,8 +1824,8 @@ these descriptions are collected into one group and taken from the descriptions 
 
  ```  
  
-Сервлет org.xsystem.sql2.http.PageServlet2 имеет параметр repository. Значение этого параметра файл в котором опредялются
-все rest методы. 
+The servlet org.xsystem.sql2.http.PageServlet2 has a parameter repository. The value of this parameter file in which you define all the rest methods. 
+
 
  ```
   <init-param>
@@ -1830,9 +1833,10 @@ these descriptions are collected into one group and taken from the descriptions 
             <param-value>/SQL/main.xml</param-value>
   </init-param>
  ```
-Путь к файлу ,к примеру /SQL/main.xml, Задается относительно корня веб приложения. 
+The path to the file ,for example /SQL/main.xml relative to the root of the web application.
+ 
 
-Пример
+Example
 ```
  webapp +
         |
@@ -1848,7 +1852,7 @@ these descriptions are collected into one group and taken from the descriptions 
               |
 ``` 
 
-Ниже приведен пример файла main.xml
+Below is an example file main.xml
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1868,17 +1872,19 @@ these descriptions are collected into one group and taken from the descriptions 
     </action>
 </page>
 ```
-Далее приводится описание элементов этого документа.
+The following is a description of the elements of this document.
 
-Документ должен иметь корневой тег \<page\>
+The document must have a root tag \<page\>
 
 
-###  Тег \<connectionmanager\>   
 
-Тег \<connectionmanager\> ределяет реализацию интерфейса ConnectionManager .
-Интерфейс реализован в org.xsystem.sql2.http.ConnectionManager 
+###  Tag \<connectionmanager\>   
 
-Ниже приводится описание этого интерфейса
+Tag \<connectionmanager\> defines the implementation of the ConnectionManager interface .  
+
+The interface is implemented in the org.xsystem.sql2.http.ConnectionManager 
+
+The following is a description of this interface  
 
 ```
 package org.xsystem.sql2.http;
@@ -1888,11 +1894,12 @@ import java.sql.Connection;
 public interface ConnectionManager {
     public Connection create(String name);
 
-```
-В настоящий момент существует только одна реализация этого интерфейса JNDIConnectionManager.
-Эта реализация описана в классе org.xsystem.sql2.http.impl.JNDIConnectionManager
+```  
 
-Ниже приводится описание этого класса.
+At the moment there is only one implementation of this interface JNDIConnectionManager.
+This implementation is described in the class org.xsystem.sql2.http.impl.JNDIConnectionManager
+
+The following is a description of this class.
    
 ```
 package org.xsystem.sql2.http.impl;
